@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Teacher's Guide & Answer Key · Mr.Zaafouri Abdelmalek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0a0e27;
+            font-family: 'Baloo 2', 'Nunito', sans-serif;
+            color: #ffffff;
+        }
+
+        #app {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #0a0e27;
+        }
+
+        #header {
+            background: #1a1f4e;
+            padding: 14px 16px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            flex-shrink: 0;
+        }
+
+        #header-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        #avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(145deg, #10b981, #065f46);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        #header-text h1 {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        #header-text p {
+            font-size: 11px;
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        #chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        #chips::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            background: rgba(255,255,255,0.1);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 11px;
+            color: #93c5fd;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: inherit;
+            flex-shrink: 0;
+        }
+
+        .chip.active {
+            background: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+        }
+
+        #content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            margin: 14px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .annex-box {
+            background: #1a1f4e;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .annex-box h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #fbbf24;
+        }
+
+        .annex-box p {
+            font-size: 12px;
+            color: #93c5fd;
+            line-height: 1.7;
+            margin-bottom: 5px;
+        }
+
+        .answer {
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 16px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-gold {
+            background: #fbbf24;
+            color: #0a0e27;
+        }
+
+        .btn-green {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        #bottom-nav {
+            background: #1a1f4e;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 12px 12px;
+            display: flex;
+            justify-content: space-around;
+            flex-shrink: 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 22px;
+            color: #64748b;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-item span {
+            font-size: 9px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .nav-item.active {
+            color: #fbbf24;
+        }
+
+        .nav-item.active span {
+            color: #fbbf24;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2a2f6e;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 12px;
+            z-index: 100;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        #toast.show {
+            opacity: 1;
+        }
+
+        #pdf-element {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            color: #1a1a2e;
+            z-index: 9999;
+            overflow-y: auto;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+            display: none;
+        }
+
+        #pdf-element.visible {
+            display: block;
+        }
+
+        #pdf-element h1, #pdf-element h2, #pdf-element h3 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        #pdf-element p {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- HEADER -->
+        <div id="header">
+            <div id="header-top">
+                <div id="avatar">📎</div>
+                <div id="header-text">
+                    <h1>Teacher's Guide & Answer Key</h1>
+                    <p>Mr.Zaafouri Abdelmalek · 30 Lessons</p>
+                </div>
+            </div>
+            <div id="chips">
+                <button class="chip active" onclick="showModule('all', this)">🔤 All</button>
+                <button class="chip" onclick="showModule(1, this)">M1</button>
+                <button class="chip" onclick="showModule(2, this)">M2</button>
+                <button class="chip" onclick="showModule(3, this)">M3</button>
+                <button class="chip" onclick="showModule(4, this)">M4</button>
+                <button class="chip" onclick="showModule(5, this)">M5</button>
+                <button class="chip" onclick="showModule(6, this)">M6</button>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div id="content"></div>
+
+        <!-- BOTTOM NAV -->
+        <div id="bottom-nav">
+            <button class="nav-item active" onclick="renderAnswerKey('all')">
+                <span style="font-size:22px;">📖</span>
+                <span>Answers</span>
+            </button>
+            <button class="nav-item" onclick="downloadAnswerKeyPDF()">
+                <span style="font-size:22px;">📄</span>
+                <span>PDF</span>
+            </button>
+            <button class="nav-item" onclick="shareAnswerKey()">
+                <span style="font-size:22px;">📤</span>
+                <span>Share</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PDF ELEMENT -->
+    <div id="pdf-element"></div>
+
+    <!-- TOAST -->
+    <div id="toast">📎 Teacher's Guide</div>
+
+    <script>
+        // ========== ANSWER KEY DATA (All 30 Lessons) ==========
+        const answerKey = {
+            '1-1': {
+                title: 'Module 1 · Lesson 1: Introducing Myself',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Adam', 'Ten years old', 'Tunisia', 'Sfax', 'Green Park Primary School', 'Pizza', 'Football, reading'],
+                falseCorrections: [
+                    'Adam is ten years old.',
+                    'Adam has got one brother.',
+                    'Adam doesn\'t like Maths very much.',
+                    'His favourite food is pizza.',
+                    'Adam lives near his school.'
+                ],
+                referencesAnswers: [
+                    'Adam',
+                    'English and Science',
+                    'Maths',
+                    'Green Park Primary School'
+                ],
+                opinionSample: 'Adam is a happy boy because he has many friends and hobbies. He likes playing football and reading adventure stories. He is always happy to make new friends.'
+            },
+            '1-2': {
+                title: 'Module 1 · Lesson 2: My Family',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Doctor', 'Kind and helpful', 'Teacher', 'Patient and hardworking', '14 years old', 'Good at Maths', '8 years old', 'Loves animals', '4 years old', 'Likes drawing'],
+                falseCorrections: [
+                    'Lina has got two brothers and one sister.',
+                    'Her father is a doctor.',
+                    'Karim wants to become an engineer.',
+                    'Youssef has got a cat called Milo.',
+                    'Lina\'s family spends time together at weekends.'
+                ],
+                referencesAnswers: [
+                    'Lina\'s father',
+                    'Lina\'s mother',
+                    'Lina\'s family',
+                    'Lina\'s grandparents'
+                ],
+                opinionSample: 'Lina has a happy family because they love each other and spend time together. Her parents are kind and hardworking.'
+            },
+            '1-3': {
+                title: 'Module 1 · Lesson 3: My Hobbies',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Three times a week', 'In summer', 'Always', 'Usually before sleep', 'Sometimes'],
+                falseCorrections: [
+                    'Youssef plays football three times a week.',
+                    'He likes reading adventure books.',
+                    'He sometimes plays video games.',
+                    'His favourite book is "Treasure Island".',
+                    'Youssef thinks hobbies are important.'
+                ],
+                referencesAnswers: [
+                    'Swimming',
+                    'Video games',
+                    'Video games',
+                    'Youssef\'s hobbies'
+                ],
+                opinionSample: 'Youssef uses his free time well because he has many hobbies. He plays sports, reads books, and doesn\'t play video games too much.'
+            },
+            '1-4': {
+                title: 'Module 1 · Lesson 4: My Favourite Things',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Purple', 'Pasta with cheese', 'Orange juice', 'Dolphin', 'Spring', 'English', 'Beach'],
+                falseCorrections: [
+                    'Sara\'s favourite colour is purple.',
+                    'Her favourite drink is orange juice.',
+                    'Dolphins are intelligent and friendly.',
+                    'Her favourite season is spring.',
+                    'Sara thinks favourite things are important.'
+                ],
+                referencesAnswers: [
+                    'Pasta with cheese',
+                    'Dolphins',
+                    'The beach',
+                    'People'
+                ],
+                opinionSample: 'Favourite things are important because they make us feel happy and special. They help us express ourselves.'
+            },
+            '2-1': {
+                title: 'Module 2 · Lesson 1: My Morning Routine',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Wakes up', 'Washes face, brushes teeth', 'Bread, olive oil, cheese, milk', 'Leaves the house', 'Bus comes', 'School starts'],
+                falseCorrections: [
+                    'Omar wakes up at half past six.',
+                    'He sometimes eats eggs.',
+                    'The bus comes at half past seven.',
+                    'Omar sits next to his friend Ali.',
+                    'School starts at eight o\'clock.'
+                ],
+                referencesAnswers: [
+                    'The bus journey',
+                    'Omar and his family',
+                    'Ali',
+                    'Omar\'s school bag'
+                ],
+                opinionSample: 'Omar has a good morning routine because he wakes up early, has breakfast, and is never late for school.'
+            },
+            '2-2': {
+                title: 'Module 2 · Lesson 2: What Time Is It?',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Gets up', 'Has breakfast', 'Brushes teeth', 'Leaves the house', 'Has lunch', 'Finishes school', 'Sleeps'],
+                falseCorrections: [
+                    'Leila gets up at seven o\'clock.',
+                    'She leaves at quarter to eight.',
+                    'She finishes school at half past three.',
+                    'She reads at nine o\'clock.',
+                    'She sleeps at half past nine.'
+                ],
+                referencesAnswers: [
+                    'Having a regular schedule',
+                    'Leila and her family',
+                    'Leila\'s mother',
+                    'Leila'
+                ],
+                opinionSample: 'Leila has a healthy schedule because she has regular times for meals, school, and sleep.'
+            },
+            '2-3': {
+                title: 'Module 2 · Lesson 3: My School Day',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Wakes up', 'Arrives at school', 'First lesson', 'English', 'Science', 'Break', 'School finishes'],
+                falseCorrections: [
+                    'Mehdi wakes up at half past six.',
+                    'He walks to school with Sami.',
+                    'He doesn\'t like Maths very much.',
+                    'His favourite meal is couscous.',
+                    'School finishes at half past three.'
+                ],
+                referencesAnswers: [
+                    'Mehdi\'s teacher',
+                    'Science',
+                    'Mehdi and his friends',
+                    'Mehdi'
+                ],
+                opinionSample: 'Mehdi enjoys his school day because he likes English and sees his friends every day.'
+            },
+            '2-4': {
+                title: 'Module 2 · Lesson 4: Weekend Plans',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Visit grandparents', 'Couscous', 'Homework', 'Meet friends', 'Read book'],
+                falseCorrections: [
+                    'Yasmine is going to visit her grandparents.',
+                    'Her grandparents live in a small village.',
+                    'Her grandmother is going to cook couscous.',
+                    'She is going to meet friends on Sunday.',
+                    'Yasmine is very excited about the weekend.'
+                ],
+                referencesAnswers: [
+                    'Yasmine\'s grandparents',
+                    'Couscous',
+                    'Yasmine and her friends',
+                    'The village'
+                ],
+                opinionSample: 'Yasmine has a good weekend plan because she will spend time with family and friends.'
+            },
+            '3-1': {
+                title: 'Module 3 · Lesson 1: In the Playground',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['1', 'Middle', '4', 'Left side', '1', 'Next to swings', '2', 'Under tree', '1', 'Next to benches', '3', 'End of playground'],
+                falseCorrections: [
+                    'There are four swings.',
+                    'The slide is red.',
+                    'There are two benches.',
+                    'There aren\'t any flowers.',
+                    'The climbing frame is next to the basketball hoops.'
+                ],
+                referencesAnswers: [
+                    'The roundabout',
+                    'Under the big tree',
+                    'The climbing frame',
+                    'Amir\'s playground'
+                ],
+                opinionSample: 'Amir is happy with his playground because there are many things to do.'
+            },
+            '3-2': {
+                title: 'Module 3 · Lesson 2: Let\'s Play Together',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Football', 'Exciting and fast', 'Basketball', 'Fun and competitive', 'Skipping rope', 'Relaxing and easy', 'Swings', 'High and exciting'],
+                falseCorrections: [
+                    'Ali likes football.',
+                    'Lina prefers quiet games.',
+                    'Omar enjoys the swings.',
+                    'The friends don\'t always agree.',
+                    'They like playing together.'
+                ],
+                referencesAnswers: [
+                    'Football',
+                    'The swings',
+                    'Sami and his friends',
+                    'The friends'
+                ],
+                opinionSample: 'Sami and his friends solve their problem well by taking turns and playing different games.'
+            },
+            '3-3': {
+                title: 'Module 3 · Lesson 3: Which Ride?',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['High, slow, relaxing', 'Little sister', 'Fast, exciting, scary', 'Older brother', 'Colourful, gentle', 'Young children', 'Fun and funny', 'Nour', 'Refreshing', 'Nour', 'Quiet, comfortable', 'Father'],
+                falseCorrections: [
+                    'The Ferris wheel was slow and relaxing.',
+                    'Nour\'s brother rode it three times.',
+                    'Nour\'s favourite ride was the water ride.',
+                    'The water ride was refreshing.',
+                    'Nour\'s brother liked the roller coaster best.'
+                ],
+                referencesAnswers: [
+                    'The Ferris wheel',
+                    'Bumper cars',
+                    'Nour and her family',
+                    'Nour\'s brother'
+                ],
+                opinionSample: 'I would like to try the roller coaster because it is fast and exciting.'
+            },
+            '3-4': {
+                title: 'Module 3 · Lesson 4: It\'s Your Turn',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Wait for turn', 'Don\'t push', 'Don\'t stay too long', 'Count to 20', 'Help younger children', 'Let them go first', 'Be careful', 'Don\'t hurt anyone', 'Put toys back', 'Don\'t leave on ground'],
+                falseCorrections: [
+                    'Lina says don\'t push.',
+                    'Don\'t stay too long on the swing.',
+                    'Don\'t throw the ball too hard.',
+                    'Put the toys back in the box.',
+                    'Lina thinks rules are important.'
+                ],
+                referencesAnswers: [
+                    'Younger children',
+                    'Helping younger children',
+                    'The rules',
+                    'The child'
+                ],
+                opinionSample: 'Lina\'s rules are fair because they help everyone play happily and safely.'
+            },
+            '3-5': {
+                title: 'Module 3 · Lesson 5: Safety First',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Wait for turn', 'Don\'t push', 'Stand behind yellow line', 'Don\'t run', 'Wear proper shoes', 'Don\'t play barefoot', 'Use stairs', 'Don\'t climb', 'Tell teacher', 'Don\'t move friend'],
+                falseCorrections: [
+                    'You mustn\'t push other children.',
+                    'You mustn\'t run near the swings.',
+                    'You mustn\'t play barefoot.',
+                    'You mustn\'t climb the fence.',
+                    'You must tell a teacher.'
+                ],
+                referencesAnswers: [
+                    'The playground',
+                    'The rules',
+                    'On the ground',
+                    'The child'
+                ],
+                opinionSample: 'Safety rules are very important because they protect children from getting hurt.'
+            },
+            '4-1': {
+                title: 'Module 4 · Lesson 1: Inviting Friends',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Saturday, March 15th', '3:00 p.m.', '7:00 p.m.', 'Jasmine Street', 'Bake cake', 'Buy balloons', 'On Monday'],
+                falseCorrections: [
+                    'Sara\'s birthday is on Saturday.',
+                    'The party starts at three o\'clock.',
+                    'Sara\'s mother is going to bake a cake.',
+                    'Sara will send invitations on Monday.',
+                    'Sara\'s cousin lives in another city.'
+                ],
+                referencesAnswers: [
+                    'The party',
+                    'The invitations',
+                    'Sara and her friends',
+                    'Sara\'s brother'
+                ],
+                opinionSample: 'Sara is well prepared because she has a plan for invitations, food, and decorations.'
+            },
+            '4-2': {
+                title: 'Module 4 · Lesson 2: Decorating the House',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Hanging balloons', 'Living room', 'Putting banner', 'Wall', 'Blowing up balloons', 'Floor', 'Putting confetti', 'Table', 'Decorating garden', 'Garden'],
+                falseCorrections: [
+                    'Mother is hanging balloons.',
+                    'Father is putting a banner.',
+                    'Ali is sitting on the floor.',
+                    'Amina is putting confetti on the table.',
+                    'Sara is decorating the garden.'
+                ],
+                referencesAnswers: [
+                    'Sara\'s mother',
+                    'The banner',
+                    'Red, blue and yellow pieces',
+                    'Sara\'s family'
+                ],
+                opinionSample: 'Sara\'s family works well together because everyone has a job and they are having fun.'
+            },
+            '4-3': {
+                title: 'Module 4 · Lesson 3: Preparing the Cake',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Put on aprons, wash hands', 'Gather ingredients', 'Mix flour and sugar', 'Add eggs and butter', 'Pour mixture into tin', 'Decorate with cream'],
+                falseCorrections: [
+                    'They prepare the cake in the morning.',
+                    'They use flour, sugar, eggs, butter, milk and chocolate.',
+                    'Sara\'s mother says, "Don\'t open the oven door."',
+                    'They decorate with chocolate cream and strawberries.',
+                    'Sara writes with white cream.'
+                ],
+                referencesAnswers: [
+                    'Sara and her mother',
+                    'The cake',
+                    'Sara\'s mother',
+                    'Sara and her mother\'s cake'
+                ],
+                opinionSample: 'Sara and her mother work well together because they follow steps and help each other.'
+            },
+            '4-4': {
+                title: 'Module 4 · Lesson 4: Let\'s Have a Party',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Bringing cake', 'Kitchen', 'Taking photos', 'Everywhere', 'Playing football', 'Garden', 'Jumping rope', 'Garden', 'Drawing', 'Ground'],
+                falseCorrections: [
+                    'The party is on Saturday (today).',
+                    'The cake is chocolate.',
+                    'Sara suggests playing musical chairs.',
+                    'The friends are playing in the garden.',
+                    'Sara is happy.'
+                ],
+                referencesAnswers: [
+                    'The cake',
+                    'Sara and her friends',
+                    'The friends',
+                    'Everyone at the party'
+                ],
+                opinionSample: 'Sara\'s party is successful because everyone is having fun and enjoying the cake.'
+            },
+            '4-5': {
+                title: 'Module 4 · Lesson 5: Cleaning Up',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Washing dishes', 'Kitchen', 'Collecting rubbish', 'Tables', 'Sweeping floor', 'Living room', 'Picking up balloons', 'House', 'Tidying garden', 'Garden', 'Carrying boxes', 'Garage'],
+                falseCorrections: [
+                    'Mother is washing dishes.',
+                    'Father is collecting rubbish.',
+                    'Amina is keeping the balloons.',
+                    'Sara is picking up confetti.',
+                    'The family is happy.'
+                ],
+                referencesAnswers: [
+                    'Sara\'s mother',
+                    'The balloons',
+                    'Omar',
+                    'Sara\'s family'
+                ],
+                opinionSample: 'It is important to clean up after a party because it keeps the house tidy and helps the family.'
+            },
+            '5-1': {
+                title: 'Module 5 · Lesson 1: Food and Drinks',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Chicken sandwich', 'Orange juice', 'Green salad, soup', 'Water', 'Pizza', 'Nothing', 'Fruit salad', 'Water', 'Fish dish', 'Lemonade'],
+                falseCorrections: [
+                    'The waiter says, "Good afternoon!"',
+                    'Father orders a chicken sandwich.',
+                    'The soup is three dinars.',
+                    'Amina asks about strawberries.',
+                    'Yasmine orders a fish dish.'
+                ],
+                referencesAnswers: [
+                    'Yasmine and her family',
+                    'The soup',
+                    'Ali',
+                    'Additional items'
+                ],
+                opinionSample: 'Yasmine\'s family is enjoying their meal because the food is delicious and the service is excellent.'
+            },
+            '5-2': {
+                title: 'Module 5 · Lesson 2: Preparing Meals',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Wash hands, put on aprons', 'Prepare vegetables', 'Cut vegetables', 'Put in pot with water', 'Add couscous to steamer', 'Put on plate, add sauce'],
+                falseCorrections: [
+                    'Yasmine is preparing couscous with her mother.',
+                    'They use vegetables and couscous.',
+                    'The vegetables are carrots, potatoes, tomatoes and onions.',
+                    'They cook for one hour.',
+                    'Yasmine\'s father says the couscous is delicious.'
+                ],
+                referencesAnswers: [
+                    'Yasmine\'s mother',
+                    'Couscous',
+                    'Yasmine and her mother',
+                    'The vegetables'
+                ],
+                opinionSample: 'Yasmine enjoys cooking with her mother because she learns new skills and helps her family.'
+            },
+            '5-3': {
+                title: 'Module 5 · Lesson 3: Eating Together',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Wash hands', 'Don\'t sit dirty', 'Wait for oldest', 'Don\'t start early', 'Sit properly', 'Don\'t talk with mouth full', 'Say please', 'Don\'t reach across', 'Thank mother', 'Don\'t leave without helping'],
+                falseCorrections: [
+                    'They eat together on Fridays.',
+                    'Wait for everyone to be ready.',
+                    'It is impolite to talk with mouth full.',
+                    'Don\'t reach across the table.',
+                    'They always thank Yasmine\'s mother.'
+                ],
+                referencesAnswers: [
+                    'Eating together',
+                    'The family',
+                    'Yasmine\'s mother',
+                    'Yasmine\'s family'
+                ],
+                opinionSample: 'Table manners are important because they show respect and make meals pleasant for everyone.'
+            },
+            '5-4': {
+                title: 'Module 5 · Lesson 4: At the Restaurant',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Coffee', 'Grilled fish', 'Mint tea', 'Chicken salad', 'Nothing', 'Pizza', 'Nothing', 'Pasta'],
+                falseCorrections: [
+                    'They went on Saturday.',
+                    'The reservation was for four people.',
+                    'Mother ordered mint tea.',
+                    'Yasmine ordered pasta.',
+                    'The waiter was friendly.'
+                ],
+                referencesAnswers: [
+                    'The waiter',
+                    'Yasmine\'s family',
+                    'The occasion',
+                    'The menu'
+                ],
+                opinionSample: 'Yasmine\'s family enjoyed their meal because the food was delicious and the service was excellent.'
+            },
+            '5-5': {
+                title: 'Module 5 · Lesson 5: Going on a Picnic',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['6', 'Mother', '4', 'Mother', '3', 'Mother', '2 bottles', 'Father', '1 bottle', 'Father', '6', 'Amina', '1', 'Ali'],
+                falseCorrections: [
+                    'The picnic is on Sunday.',
+                    'Mother packs six sandwiches.',
+                    'They need two bottles of water.',
+                    'Amina is packing plates and cups.',
+                    'Yasmine is taking a camera.'
+                ],
+                referencesAnswers: [
+                    'Yasmine\'s mother',
+                    'Yasmine\'s family',
+                    'The plates and cups',
+                    'Yasmine\'s family'
+                ],
+                opinionSample: 'Yasmine\'s family is well prepared because they have food, drinks, and everything they need.'
+            },
+            '5-6': {
+                title: 'Module 5 · Lesson 6: Food Across the World',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Pizza', 'Round, flat', 'Sushi', 'Healthy', 'Couscous', 'Warm', 'Curry', 'Spicy', 'Tacos', 'Tasty'],
+                falseCorrections: [
+                    'Pizza is from Italy.',
+                    'Sushi is made with rice and fish.',
+                    'Couscous is from Morocco.',
+                    'Curry is spicy.',
+                    'Tacos are made with corn or wheat tortillas.'
+                ],
+                referencesAnswers: [
+                    'Learning about food',
+                    'The teacher',
+                    'Tacos',
+                    'People'
+                ],
+                opinionSample: 'I would like to try sushi because it is healthy and looks beautiful.'
+            },
+            '6-1': {
+                title: 'Module 6 · Lesson 1: Means of Transport',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Bus', 'School', 'Car', 'School', 'Train', 'Grandmother\'s house', 'Plane', 'Istanbul'],
+                falseCorrections: [
+                    'Karim goes to school by bus.',
+                    'The bus stop is on Green Street.',
+                    'Karim never goes by bike.',
+                    'The train is fast and comfortable.',
+                    'Karim flew to Istanbul.'
+                ],
+                referencesAnswers: [
+                    'Karim and Ali',
+                    'The bus',
+                    'Karim\'s grandmother',
+                    'The train station'
+                ],
+                opinionSample: 'The bus is a good transport for school because it is cheap and safe.'
+            },
+            '6-2': {
+                title: 'Module 6 · Lesson 2: At the Train Station',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Sousse', '10:00', '3', '7 dinars', '4 dinars', '11:30'],
+                falseCorrections: [
+                    'They went on Friday.',
+                    'The train left from platform three.',
+                    'The ticket was seven dinars for adults.',
+                    'Karim didn\'t feel tired.',
+                    'They arrived at half past eleven.'
+                ],
+                referencesAnswers: [
+                    'Platform three',
+                    'Karim\'s father',
+                    'Karim\'s grandmother',
+                    'The train station'
+                ],
+                opinionSample: 'Travelling by train is good because you can relax and enjoy the view.'
+            },
+            '6-3': {
+                title: 'Module 6 · Lesson 3: At the Airport',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Show passports', 'Remove shoes and belts', 'Eat sandwich', 'Show boarding pass', '2 hours'],
+                falseCorrections: [
+                    'Karim travelled to Istanbul.',
+                    'They checked in three bags.',
+                    'Mother asked about something to eat.',
+                    'The flight took two hours.',
+                    'Karim sat next to the window.'
+                ],
+                referencesAnswers: [
+                    'The officer',
+                    'The bags',
+                    'The experience',
+                    'The departure lounge'
+                ],
+                opinionSample: 'Karim enjoyed his first flight because it was exciting and new.'
+            },
+            '6-4': {
+                title: 'Module 6 · Lesson 4: Travel Behaviour',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Wait in line', 'Never push', 'Give seat to older people', 'Never shout', 'Buy ticket', 'Never put feet on seat', 'Fasten seatbelt', 'Never use phone'],
+                falseCorrections: [
+                    'Karim never pushes people.',
+                    'He doesn\'t eat on the bus.',
+                    'He never puts feet on the seat.',
+                    'He uses earphones.',
+                    'He never uses phone during take-off.'
+                ],
+                referencesAnswers: [
+                    'Older people',
+                    'Pushing people',
+                    'Flight attendants',
+                    'Everyone'
+                ],
+                opinionSample: 'Karim is a good traveller because he follows rules and respects other people.'
+            },
+            '6-5': {
+                title: 'Module 6 · Lesson 5: Road Safety',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Walk on pavement', 'Don\'t walk in middle', 'Cross at crossing', 'Don\'t run', 'Wear helmet', 'Don\'t ride on main road', 'Wear bright clothes', 'Don\'t use phone'],
+                falseCorrections: [
+                    'Pedestrians walk on the pavement.',
+                    'Don\'t cross between parked cars.',
+                    'You must wear a helmet.',
+                    'Yellow means wait.'
+                ],
+                referencesAnswers: [
+                    'Pedestrians',
+                    'The helmet',
+                    'The pedestrian',
+                    'Pedestrians'
+                ],
+                opinionSample: 'Road safety rules are important because they protect us from accidents.'
+            },
+            '6-6': {
+                title: 'Module 6 · Lesson 6: Car Free Day',
+                mainIdeaAnswer: 'b',
+                tableAnswers: ['Once a year', 'Walk, ride bikes', 'Drive cars', 'Cleaner air'],
+                falseCorrections: [
+                    'Car Free Day happens once a year.',
+                    'People mustn\'t drive cars.',
+                    'The air is cleaner.',
+                    'Karim\'s father walks with him.'
+                ],
+                referencesAnswers: [
+                    'Car Free Day',
+                    'People',
+                    'The city centre',
+                    'Karim and his father'
+                ],
+                opinionSample: 'Car Free Day is a good idea because it is good for our health and the environment.'
+            }
+        };
+
+        const modules = [
+            { id: 1, title: 'Module 1', subtitle: 'All About Me', icon: '🧑‍🚀', lessons: ['Introducing Myself', 'My Family', 'My Hobbies', 'My Favourite Things'] },
+            { id: 2, title: 'Module 2', subtitle: 'My Day', icon: '⏰', lessons: ['My Morning Routine', 'What Time Is It?', 'My School Day', 'Weekend Plans'] },
+            { id: 3, title: 'Module 3', subtitle: 'In the Playground', icon: '🎠', lessons: ['In the Playground', "Let's Play Together", 'Which Ride?', "It's Your Turn", 'Safety First'] },
+            { id: 4, title: 'Module 4', subtitle: 'Birthday Party', icon: '🎂', lessons: ['Inviting Friends', 'Decorating the House', 'Preparing the Cake', "Let's Have a Party", 'Cleaning Up'] },
+            { id: 5, title: 'Module 5', subtitle: 'Food and Drinks', icon: '🍔', lessons: ['Food and Drinks', 'Preparing Meals', 'Eating Together', 'At the Restaurant', 'Going on a Picnic', 'Food Across the World'] },
+            { id: 6, title: 'Module 6', subtitle: 'Means of Transport', icon: '🚗', lessons: ['Means of Transport', 'At the Train Station', 'At the Airport', 'Travel Behaviour', 'Road Safety', 'Car Free Day'] }
+        ];
+
+        function renderAnswerKey(filterId) {
+            const content = document.getElementById('content');
+            content.innerHTML = '';
+            
+            const title = document.createElement('div');
+            title.className = 'section-title';
+            title.innerHTML = '<span>📖 Answer Key · All 30 Lessons</span>';
+            content.appendChild(title);
+
+            modules.forEach(mod => {
+                if (filterId !== 'all' && mod.id !== filterId) return;
+                
+                const modTitle = document.createElement('div');
+                modTitle.className = 'section-title';
+                modTitle.innerHTML = `<span>${mod.icon} ${mod.title}: ${mod.subtitle}</span>`;
+                content.appendChild(modTitle);
+
+                mod.lessons.forEach((lesson, idx) => {
+                    const key = `${mod.id}-${idx + 1}`;
+                    const ans = answerKey[key];
+                    if (!ans) return;
+
+                    const box = document.createElement('div');
+                    box.className = 'annex-box';
+                    box.innerHTML = `
+                        <h4>📝 ${ans.title}</h4>
+                        <p><strong>A. Main Idea:</strong> <span class="answer">${ans.mainIdeaAnswer}</span></p>
+                        <p><strong>B. Table Answers:</strong></p>
+                        <p style="padding-left:12px;">${ans.tableAnswers.join(' | ')}</p>
+                        <p><strong>C. False Statement Corrections:</strong></p>
+                        ${ans.falseCorrections.map(c => `<p style="padding-left:12px;">✅ ${c}</p>`).join('')}
+                        <p><strong>D. Reference Answers:</strong></p>
+                        ${ans.referencesAnswers.map(r => `<p style="padding-left:12px;">✅ ${r}</p>`).join('')}
+                        <p><strong>E. Sample Opinion Answer:</strong></p>
+                        <p style="padding-left:12px; color:#c4d4f0;">${ans.opinionSample}</p>
+                    `;
+                    content.appendChild(box);
+                });
+            });
+        }
+
+        function showModule(id, chip) {
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            renderAnswerKey(id);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        }
+
+        function downloadAnswerKeyPDF() {
+            const pdfEl = document.getElementById('pdf-element');
+            let html = `
+                <div style="text-align:center; margin-bottom:30px;">
+                    <h1 style="font-size:24px;">Teacher's Guide & Answer Key</h1>
+                    <p style="color:#555;">30 Lessons · Modules 1-6</p>
+                    <p><strong>Prepared by:</strong> Mr.Zaafouri Abdelmalek</p>
+                    <hr style="margin:20px 0;">
+                </div>
+            `;
+            
+            modules.forEach(mod => {
+                html += `<h2 style="margin-top:20px;">${mod.icon} ${mod.title}: ${mod.subtitle}</h2>`;
+                mod.lessons.forEach((lesson, idx) => {
+                    const key = `${mod.id}-${idx + 1}`;
+                    const ans = answerKey[key];
+                    if (!ans) return;
+                    html += `
+                        <h3 style="margin-top:15px;">${ans.title}</h3>
+                        <p><strong>A. Main Idea:</strong> ${ans.mainIdeaAnswer}</p>
+                        <p><strong>B. Table:</strong> ${ans.tableAnswers.join(' | ')}</p>
+                        <p><strong>C. Corrections:</strong></p>
+                        ${ans.falseCorrections.map(c => `<p>✅ ${c}</p>`).join('')}
+                        <p><strong>D. References:</strong></p>
+                        ${ans.referencesAnswers.map(r => `<p>✅ ${r}</p>`).join('')}
+                        <p><strong>E. Sample Opinion:</strong> ${ans.opinionSample}</p>
+                        <hr style="margin:10px 0;">
+                    `;
+                });
+            });
+            
+            pdfEl.innerHTML = html;
+            pdfEl.classList.add('visible');
+            html2pdf().set({ margin: 0.5, filename: 'Answer_Key_Modules_1-6.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(pdfEl).save().then(() => {
+                pdfEl.classList.remove('visible');
+                showToast('📄 Answer Key PDF downloaded!');
+            }).catch(() => {
+                pdfEl.classList.remove('visible');
+                showToast('❌ PDF failed');
+            });
+        }
+
+        function shareAnswerKey() {
+            const text = 'Teacher\'s Guide & Answer Key · 30 Lessons · Mr.Zaafouri Abdelmalek';
+            if (navigator.share) navigator.share({ title: 'Answer Key', text }).catch(() => {});
+            else navigator.clipboard.writeText(text).then(() => showToast('📋 Copied!'));
+        }
+
+        // Initialize
+        renderAnswerKey('all');
+    </script>
+</body>
+</html>
