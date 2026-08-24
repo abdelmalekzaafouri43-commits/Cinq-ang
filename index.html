@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>English Exam Pack · Mr.Zaafouri Abdelmalek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        html,body{width:100%;height:100%;overflow:hidden;background:#0a0e27;font-family:'Baloo 2','Nunito',sans-serif;color:#fff}
+        #app{width:100%;height:100%;display:flex;flex-direction:column;background:#0a0e27}
+        #header{background:#1a1f4e;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.15);flex-shrink:0}
+        #header-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+        #avatar{width:44px;height:44px;background:linear-gradient(145deg,#fbbf24,#f97316);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+        #header-text h1{font-size:16px;font-weight:800;line-height:1.2}
+        #header-text p{font-size:11px;color:#93c5fd;font-weight:600}
+        #chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+        #chips::-webkit-scrollbar{display:none}
+        .chip{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:30px;font-weight:700;font-size:11px;color:#93c5fd;border:1px solid rgba(255,255,255,.2);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0}
+        .chip.active{background:#3b82f6;color:#fff;border-color:#3b82f6}
+        #content{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+        .section-title{font-size:15px;font-weight:800;margin:14px 0 10px}
+        .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+        .card{background:#1a1f4e;border-radius:16px;padding:16px 12px;border:1px solid rgba(255,255,255,.15);cursor:pointer;text-align:center;font-family:inherit;transition:.2s}
+        .card:active{transform:scale(.95);background:#2a2f6e}
+        .card-icon{font-size:36px;margin-bottom:6px}
+        .card-title{font-weight:800;font-size:12px}
+        .card-sub{font-weight:600;font-size:10px;color:#93c5fd;margin-top:2px}
+        .btn{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:50px;padding:14px 20px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;width:100%;transition:.2s}
+        .btn:active{transform:scale(.95)}
+        .btn-gold{background:#fbbf24;color:#0a0e27}
+        .btn-green{background:#10b981;color:#fff}
+        .btn-purple{background:#8b5cf6;color:#fff}
+        .exam-box{background:#1a1f4e;border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.15)}
+        .exam-box h4{font-size:13px;margin-bottom:8px}
+        .exam-box p{font-size:12px;color:#93c5fd;line-height:1.7;margin-bottom:5px}
+        .passage{background:rgba(255,255,255,.05);border-radius:10px;padding:12px;margin-bottom:10px;line-height:1.8;color:#c4d4f0}
+        .exam-box table{width:100%;border-collapse:collapse;margin-top:6px}
+        .exam-box th{color:#fff;border-bottom:2px solid rgba(255,255,255,.3);padding:6px;text-align:left;font-size:11px}
+        .exam-box td{color:#93c5fd;border-bottom:1px solid rgba(255,255,255,.15);padding:6px;font-size:11px}
+        .answer-line{display:inline-block;min-width:50px;border-bottom:2px dashed #3b82f6;padding:0 6px;color:#93c5fd}
+        textarea{width:100%;background:#0a0e27;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px;color:#fff;font-family:inherit;font-size:12px;min-height:80px;resize:vertical}
+        #bottom-nav{background:#1a1f4e;border-top:1px solid rgba(255,255,255,.15);padding:8px 12px 12px;display:flex;justify-content:space-around;flex-shrink:0}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:22px;color:#64748b;background:none;border:none;cursor:pointer;font-family:inherit}
+        .nav-item span{font-size:9px;font-weight:700;color:#94a3b8}
+        .nav-item.active{color:#fbbf24}
+        .nav-item.active span{color:#fbbf24}
+        #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#2a2f6e;color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;font-size:12px;z-index:100;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;border:1px solid rgba(255,255,255,.2)}
+        #toast.show{opacity:1}
+        #pdf-element{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;color:#1a1a2e;z-index:9999;overflow-y:auto;padding:30px;font-family:Arial,sans-serif;line-height:1.8;display:none}
+        #pdf-element.visible{display:block}
+        #pdf-element h1,#pdf-element h2,#pdf-element h3{color:#1a1a2e;margin-bottom:10px}
+        #pdf-element p{color:#333;margin-bottom:8px;font-size:13px}
+        #pdf-element table{width:100%;border-collapse:collapse;margin:10px 0}
+        #pdf-element th,#pdf-element td{border:1px solid #ddd;padding:8px;text-align:left;font-size:12px}
+        #pdf-element th{background:#1e3a8a;color:#fff}
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="header">
+        <div id="header-top">
+            <div id="avatar">🧑‍🚀</div>
+            <div id="header-text">
+                <h1>Mr.Zaafouri Abdelmalek 🚀</h1>
+                <p>English Exam Pack · 30 Lessons</p>
+            </div>
+        </div>
+        <div id="chips">
+            <button class="chip active" onclick="filterModule('all', this)">🔤 All</button>
+            <button class="chip" onclick="filterModule(1, this)">M1</button>
+            <button class="chip" onclick="filterModule(2, this)">M2</button>
+            <button class="chip" onclick="filterModule(3, this)">M3</button>
+            <button class="chip" onclick="filterModule(4, this)">M4</button>
+            <button class="chip" onclick="filterModule(5, this)">M5</button>
+            <button class="chip" onclick="filterModule(6, this)">M6</button>
+        </div>
+    </div>
+    <div id="content"></div>
+    <div id="bottom-nav">
+        <button class="nav-item active" onclick="goHome()"><span style="font-size:22px;">🏠</span><span>Home</span></button>
+        <button class="nav-item" onclick="goExam()"><span style="font-size:22px;">📝</span><span>Exams</span></button>
+        <button class="nav-item" onclick="downloadAllPDF()"><span style="font-size:22px;">📄</span><span>PDF</span></button>
+        <button class="nav-item" onclick="shareAll()"><span style="font-size:22px;">📤</span><span>Share</span></button>
+    </div>
+</div>
+<div id="pdf-element"></div>
+<div id="toast">🚀 Let's learn!</div>
+
+<script>
+// ========== COMPLETE EXAM DATA WITH FULL LANGUAGE PRACTICE AND WRITING PROMPTS ==========
+const examData = {
+    '1-1': {
+        title: 'Module 1 · Lesson 1: Introducing Myself', icon: '🧑‍🚀', grammar: 'Verb to be, have got', writingType: 'Letter',
+        passage: 'Hello! My name is Adam and I am ten years old. I am from Tunisia, a beautiful country in North Africa. I live in a big and busy city called Sfax. I have got one younger brother and one older sister. My brother\'s name is Youssef and he is seven years old. My sister\'s name is Amina and she is twelve. We are pupils at Green Park Primary School, which is not far from our house. I am in Grade Five and my favourite subjects are English and Science because they are interesting. I don\'t like Maths very much because it is difficult and sometimes confusing. My favourite colour is blue, like the sea in summer. My favourite food is pizza, especially with cheese and olives. In my free time, I enjoy playing football with my friends in the neighbourhood. I also like reading adventure stories. I am a cheerful boy and I am always happy to make new friends!',
+        mainIdea: ['Adam\'s school subjects', 'Adam\'s personal information, family and hobbies', 'Adam\'s city and neighbourhood'],
+        table: [['Name', 'Adam'], ['Age', 'Ten years old'], ['Country', 'Tunisia'], ['City', 'Sfax'], ['School', 'Green Park Primary School'], ['Favourite food', 'Pizza'], ['Hobby', 'Football, reading']],
+        falseStatements: ['Adam is nine years old.', 'Adam has got two brothers.', 'Adam likes Maths very much.', 'His favourite food is couscous.', 'Adam lives far from his school.'],
+        references: ['What does "I" refer to in "I am from Tunisia"?', 'What does "they" refer to in "they are interesting"?', 'What does "it" refer to in "because it is difficult"?', 'What does "which" refer to in "Green Park Primary School, which is not far"?'],
+        opinion: 'Do you think Adam is a happy boy? Why or why not? Use details from the text to support your answer.',
+        language: {
+            gapFillWords: ['am', 'is', 'are', 'have', 'has', 'like', 'don\'t'],
+            gapFill: 'Hello! I ____ Adam. I ____ ten years old. I ____ got one brother. His name ____ Youssef. I ____ English and Science. I ____ like Maths.',
+            tense: 'Adam ____ (be) ten years old. He ____ (live) in Sfax. He ____ (have got) one brother. Adam ____ (like) English. He ____ (not like) Maths. Yesterday, he ____ (play) football.',
+            reorder: ['Hello, my name is Adam', 'I am ten years old and I am from Tunisia', 'I have got one brother and one sister', 'I like English and Science', 'I don\'t like Maths very much']
+        },
+        writingPrompt: 'Write a short letter to a new pen friend. Introduce yourself: your name, age, country, city, family members, what you like and don\'t like, and your favourite hobby. Write 50-70 words.'
+    },
+    '1-2': {
+        title: 'Module 1 · Lesson 2: My Family', icon: '👨‍👩‍👧', grammar: 'Possessive adjectives', writingType: 'Facebook Post',
+        passage: 'Hello! My name is Lina and I am eleven years old. I live with my family in a quiet neighbourhood in Tunis. There are six people in my family: my father, my mother, my two brothers, my little sister and me. My father is a doctor. He works in a big hospital near our house. He is very kind and helpful. My mother is a teacher. She teaches English in a secondary school. She is patient and hardworking. My older brother, Karim, is fourteen years old. He is in Grade Nine. He is very good at Maths and he wants to become an engineer. My younger brother, Youssef, is eight years old. He loves animals and he has got a small cat called Milo. My little sister, Salma, is only four years old. She is very funny and she likes drawing. We all like spending time together. At the weekend, we sometimes go to the park or visit our grandparents. I love my family very much because they always help me and make me happy.',
+        mainIdea: ['Lina\'s school life', 'Lina\'s family members and their jobs', 'Lina\'s hobbies'],
+        table: [['Father', 'Doctor', 'Kind and helpful'], ['Mother', 'Teacher', 'Patient and hardworking'], ['Karim', '14 years old', 'Good at Maths'], ['Youssef', '8 years old', 'Loves animals'], ['Salma', '4 years old', 'Likes drawing']],
+        falseStatements: ['Lina has got two sisters.', 'Her father is a teacher.', 'Karim wants to become a doctor.', 'Youssef has got a dog called Milo.', 'Lina\'s family never spends time together.'],
+        references: ['What does "he" refer to in "He works in a big hospital"?', 'What does "she" refer to in "She is patient and hardworking"?', 'What does "them" refer to in "because they always help me"?', 'What does "our" refer to in "visit our grandparents"?'],
+        opinion: 'Do you think Lina has a happy family? Why? Use details from the text to support your answer.',
+        language: {
+            gapFillWords: ['my', 'his', 'her', 'our', 'their', 'is', 'are'],
+            gapFill: 'Lina lives with ____ family in Tunis. ____ father is a doctor. ____ mother is a teacher. Karim is ____ older brother. Youssef and Salma are ____ younger brother and sister. They ____ very happy together.',
+            tense: 'Lina ____ (be) eleven years old. She ____ (live) with her family. Her father ____ (work) in a hospital. Her mother ____ (teach) English. They ____ (go) to the park at weekends. Yesterday, they ____ (visit) their grandparents.',
+            reorder: ['Hello, my name is Lina', 'I live with my family in Tunis', 'My father is a doctor and my mother is a teacher', 'I have got two brothers and one sister', 'We love spending time together']
+        },
+        writingPrompt: 'Write a Facebook post about your family. Include: how many people there are, what your parents do, what your brothers/sisters like, and why you love your family. Write 50-70 words.'
+    },
+    '1-3': {
+        title: 'Module 1 · Lesson 3: My Hobbies', icon: '🎨', grammar: 'Present simple, adverbs of frequency', writingType: 'Article',
+        passage: 'Hello! My name is Youssef and I am eleven years old. I have got many hobbies. I love sports, especially football. I play football with my friends three times a week in the park near my house. I also enjoy swimming in summer because it is refreshing and fun. In my free time, I like drawing and painting. I always keep a sketchbook in my school bag. My favourite subject at school is Art because I can express my ideas. I also like reading adventure books. I usually read before I sleep. My favourite book is "Treasure Island". It is very exciting. I don\'t like playing video games for a long time because they are bad for my eyes. I sometimes play them at the weekend, but only for one hour. I never watch TV in the morning because I prefer listening to music. My hobbies make me happy and help me relax. I think it is important for everyone to have a hobby.',
+        mainIdea: ['Youssef\'s school subjects', 'Youssef\'s hobbies and free-time activities', 'Youssef\'s favourite food'],
+        table: [['Football', 'Three times a week', 'Loves it'], ['Swimming', 'In summer', 'Refreshing'], ['Drawing/Painting', 'Always', 'Likes it'], ['Reading', 'Usually before sleep', 'Adventure books'], ['Video games', 'Sometimes', 'Only one hour']],
+        falseStatements: ['Youssef plays football every day.', 'He doesn\'t like reading adventure books.', 'He always plays video games for a long time.', 'His favourite book is "Harry Potter".', 'Youssef thinks hobbies are not important.'],
+        references: ['What does "it" refer to in "because it is refreshing"?', 'What does "they" refer to in "they are bad for my eyes"?', 'What does "them" refer to in "I sometimes play them"?', 'What does "my" refer to in "my hobbies make me happy"?'],
+        opinion: 'Do you think Youssef uses his free time well? Why or why not? Give examples from the text.',
+        language: {
+            gapFillWords: ['always', 'usually', 'sometimes', 'never', 'like', 'likes', 'don\'t'],
+            gapFill: 'Youssef ____ plays football three times a week. He ____ swimming in summer. He ____ draws and paints. He ____ reads before he sleeps. He ____ like playing video games for a long time.',
+            tense: 'Youssef ____ (have got) many hobbies. He ____ (play) football three times a week. He ____ (enjoy) swimming in summer. He ____ (not like) video games. Yesterday, he ____ (draw) a picture.',
+            reorder: ['Youssef has got many hobbies', 'He loves playing football and swimming', 'He also likes drawing and reading', 'He doesn\'t like playing video games', 'His hobbies make him happy']
+        },
+        writingPrompt: 'Write a short article about your hobbies. Include: what hobbies you have, how often you do them, what you like about them, and what you don\'t like doing. Write 60-80 words.'
+    },
+    '1-4': {
+        title: 'Module 1 · Lesson 4: My Favourite Things', icon: '⭐', grammar: 'Question words', writingType: 'Letter',
+        passage: 'Hello! My name is Sara and I am eleven years old. Today I want to talk about my favourite things. My favourite colour is purple because it is calm and beautiful. I love wearing purple clothes, especially my purple scarf. My favourite food is pasta with cheese. My mother cooks it every Friday. It is delicious! My favourite drink is orange juice because it is fresh and sweet. My favourite animal is the dolphin. Dolphins are intelligent and friendly. I saw a dolphin last summer at the beach. It was amazing! My favourite season is spring because the weather is warm and the flowers are colourful. My favourite subject at school is English. I like it because our teacher is kind and the lessons are fun. My favourite place is the beach. I go there with my family in summer. We swim, play games and watch the sunset. I think favourite things are important because they make us feel happy and special.',
+        mainIdea: ['Sara\'s school subjects', 'Sara\'s favourite things and reasons', 'Sara\'s summer holiday'],
+        table: [['Colour', 'Purple', 'Calm'], ['Food', 'Pasta with cheese', 'Delicious'], ['Drink', 'Orange juice', 'Fresh and sweet'], ['Animal', 'Dolphin', 'Intelligent'], ['Season', 'Spring', 'Warm'], ['Subject', 'English', 'Teacher is kind'], ['Place', 'Beach', 'Swim and play']],
+        falseStatements: ['Sara\'s favourite colour is blue.', 'Her favourite drink is apple juice.', 'Dolphins are lazy and unfriendly.', 'Her favourite season is summer.', 'Sara thinks favourite things are not important.'],
+        references: ['What does "it" refer to in "It is delicious"?', 'What does "They" refer to in "They are intelligent"?', 'What does "there" refer to in "I go there with my family"?', 'What does "us" refer to in "they make us feel happy"?'],
+        opinion: 'Why do you think favourite things are important? Use examples from the text and your own life.',
+        language: {
+            gapFillWords: ['What', 'Who', 'Where', 'When', 'Why', 'because', 'my'],
+            gapFill: '____ is Sara\'s favourite colour? It is purple. ____ is her favourite place? The beach. ____ does she like dolphins? ____ they are intelligent. ____ cooks pasta every Friday? Her mother.',
+            tense: 'Sara ____ (be) eleven years old. She ____ (love) purple clothes. Her mother ____ (cook) pasta every Friday. Last summer, Sara ____ (see) a dolphin. She ____ (think) favourite things make people happy.',
+            reorder: ['Sara has many favourite things', 'Her favourite colour is purple', 'She loves pasta and orange juice', 'Her favourite animal is the dolphin', 'She thinks favourite things make us happy']
+        },
+        writingPrompt: 'Write a letter to a friend about your favourite things. Include: your favourite colour, food, drink, animal, season, and place. Explain why you like each one. Write 60-80 words.'
+    },
+    '2-1': {
+        title: 'Module 2 · Lesson 1: My Morning Routine', icon: '⏰', grammar: 'Present simple (3rd person)', writingType: 'Facebook Post',
+        passage: 'Hello! My name is Omar and I am eleven years old. I want to tell you about my morning routine. I usually wake up at half past six. I never wake up late because I don\'t want to miss the school bus. First, I wash my face and brush my teeth. Then, I get dressed and go to the kitchen. My mother always prepares breakfast for the family. We usually have bread with olive oil, cheese and a glass of milk. Sometimes we have eggs, but I don\'t like eggs very much. After breakfast, I pack my school bag and check my homework. At quarter past seven, I leave the house and walk to the bus stop. The bus comes at half past seven. It takes twenty minutes to get to school. I always sit next to my friend Ali. We talk about football and our favourite cartoons. School starts at eight o\'clock. I am never late because I follow my routine carefully. I think a good morning routine helps me have a successful day.',
+        mainIdea: ['Omar\'s school subjects', 'Omar\'s morning routine before school', 'Omar\'s favourite food'],
+        table: [['6:30', 'Wakes up'], ['After waking', 'Washes face, brushes teeth'], ['Breakfast', 'Bread, olive oil, cheese, milk'], ['7:15', 'Leaves the house'], ['7:30', 'Bus comes'], ['8:00', 'School starts']],
+        falseStatements: ['Omar wakes up at seven o\'clock.', 'He always eats eggs for breakfast.', 'The bus comes at quarter past seven.', 'Omar sits alone on the bus.', 'School starts at half past eight.'],
+        references: ['What does "it" refer to in "It takes twenty minutes"?', 'What does "we" refer to in "we usually have bread"?', 'What does "he" refer to in "I always sit next to my friend Ali"?', 'What does "my" refer to in "I pack my school bag"?'],
+        opinion: 'Do you think Omar has a good morning routine? Why or why not? Use examples from the text.',
+        language: {
+            gapFillWords: ['wake', 'wakes', 'wash', 'washes', 'pack', 'packs', 'leave', 'leaves'],
+            gapFill: 'Omar ____ up at half past six. He ____ his face and brushes his teeth. His mother ____ breakfast. After breakfast, Omar ____ his school bag. He ____ the house at quarter past seven.',
+            tense: 'Omar ____ (be) eleven years old. He ____ (wake) up at half past six. His mother ____ (prepare) breakfast. Omar ____ (not like) eggs. Yesterday, he ____ (leave) the house at quarter past seven.',
+            reorder: ['Omar usually wakes up at half past six', 'He washes his face and brushes his teeth', 'His mother prepares breakfast', 'He leaves the house at quarter past seven', 'The bus takes him to school']
+        },
+        writingPrompt: 'Write a Facebook post about your morning routine. Include: what time you wake up, what you eat for breakfast, how you go to school, and one thing you always do. Write 50-70 words.'
+    },
+    '2-2': {
+        title: 'Module 2 · Lesson 2: What Time Is It?', icon: '🕐', grammar: 'Telling time', writingType: 'Diary Entry',
+        passage: 'Hello! My name is Leila and I am eleven years old. Today I want to talk about time and my daily schedule. I always get up at seven o\'clock. At quarter past seven, I have breakfast with my family. We usually eat bread, jam and drink tea. At half past seven, I brush my teeth and get dressed. I leave the house at quarter to eight because my school starts at eight o\'clock. At quarter past twelve, I have lunch at school with my friends. We finish school at half past three. At quarter to four, I arrive home and do my homework. At half past five, I watch cartoons for thirty minutes. At six o\'clock, I help my mother prepare dinner. We eat together at half past seven. At quarter to nine, I take a shower and get ready for bed. At nine o\'clock, I read a book in bed. I always sleep at half past nine. I think it is important to have a regular schedule.',
+        mainIdea: ['Leila\'s school subjects', 'Leila\'s daily schedule and times', 'Leila\'s favourite food'],
+        table: [['7:00', 'Gets up'], ['7:15', 'Has breakfast'], ['7:30', 'Brushes teeth'], ['7:45', 'Leaves the house'], ['12:15', 'Has lunch'], ['3:30', 'Finishes school'], ['9:30', 'Sleeps']],
+        falseStatements: ['Leila gets up at half past seven.', 'She leaves the house at eight o\'clock.', 'She finishes school at quarter past three.', 'She reads a book at half past eight.', 'She sleeps at ten o\'clock.'],
+        references: ['What does "it" refer to in "I think it is important"?', 'What does "we" refer to in "we usually eat bread, jam"?', 'What does "my" refer to in "I help my mother"?', 'What does "I" refer to in "I always sleep at half past nine"?'],
+        opinion: 'Do you think Leila has a healthy schedule? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['at', 'in', 'on', 'past', 'to', 'half', 'quarter'],
+            gapFill: 'Leila gets up ____ seven o\'clock. ____ quarter past seven, she has breakfast. She leaves the house ____ quarter ____ eight. Lunch is ____ quarter past twelve. She sleeps ____ half past nine.',
+            tense: 'Leila ____ (be) eleven years old. She ____ (get) up at seven o\'clock. She ____ (have) breakfast at quarter past seven. Yesterday, she ____ (arrive) home at quarter to four. She always ____ (sleep) at half past nine.',
+            reorder: ['Leila gets up at seven o\'clock', 'She has breakfast at quarter past seven', 'She leaves the house at quarter to eight', 'She finishes school at half past three', 'She sleeps at half past nine']
+        },
+        writingPrompt: 'Write a diary entry about your daily schedule. Include: what time you get up, what time you go to school, what time you have lunch, and what time you sleep. Write 50-70 words.'
+    },
+    '2-3': {
+        title: 'Module 2 · Lesson 3: My School Day', icon: '🏫', grammar: 'Present simple, school subjects', writingType: 'Diary Entry',
+        passage: 'Hello! My name is Mehdi and I am eleven years old. I am a pupil at Ibn Sina Primary School. I want to tell you about my school day. I always wake up at half past six. I get dressed and have a quick breakfast. Then I walk to school with my neighbour, Sami. We arrive at school at twenty to eight. Our first lesson starts at eight o\'clock. On Mondays and Wednesdays, we have English. I love English because our teacher makes the lessons fun. On Tuesdays and Thursdays, we have Science. Science is interesting, but sometimes it is difficult. We also have Maths every day. I don\'t like Maths very much because it is confusing. At half past ten, we have a short break. We play in the schoolyard and eat snacks. At midday, we have lunch in the school canteen. The food is good, but my favourite meal is couscous on Fridays. School finishes at half past three. After school, I go home and do my homework. Then I play football with my friends. In the evening, I read or watch TV with my family. I enjoy my school day because I learn new things and see my friends.',
+        mainIdea: ['Mehdi\'s favourite food', 'Mehdi\'s typical school day', 'Mehdi\'s weekend activities'],
+        table: [['6:30', 'Wakes up'], ['7:40', 'Arrives at school'], ['8:00', 'First lesson'], ['Mondays/Wednesdays', 'English'], ['Tuesdays/Thursdays', 'Science'], ['10:30', 'Break'], ['3:30', 'School finishes']],
+        falseStatements: ['Mehdi wakes up at seven o\'clock.', 'He goes to school alone.', 'He loves Maths very much.', 'His favourite meal is pasta.', 'School finishes at four o\'clock.'],
+        references: ['What does "our" refer to in "our teacher makes the lessons fun"?', 'What does "it" refer to in "it is confusing"?', 'What does "we" refer to in "we play in the schoolyard"?', 'What does "I" refer to in "I learn new things"?'],
+        opinion: 'Do you think Mehdi enjoys his school day? Why or why not? Use examples from the text.',
+        language: {
+            gapFillWords: ['wake', 'walk', 'have', 'love', 'finish', 'play', 'do'],
+            gapFill: 'Mehdi ____ up at half past six. He ____ to school with Sami. They ____ English on Mondays. Mehdi ____ English. School ____ at half past three. After school, he ____ football.',
+            tense: 'Mehdi ____ (be) eleven years old. He ____ (go) to Ibn Sina Primary School. He ____ (have) English on Mondays. Yesterday, he ____ (learn) about animals. Tomorrow, he ____ (take) a Maths test.',
+            reorder: ['Mehdi is a pupil at Ibn Sina Primary School', 'He wakes up at half past six', 'His favourite subject is English', 'He has lunch in the school canteen', 'School finishes at half past three']
+        },
+        writingPrompt: 'Write a diary entry about a typical school day. Include: what time you wake up, how you go to school, your favourite subject and why, and what you do after school. Write 60-80 words.'
+    },
+    '2-4': {
+        title: 'Module 2 · Lesson 4: Weekend Plans', icon: '📅', grammar: 'Going to for future plans', writingType: 'WhatsApp Message',
+        passage: 'Hello! My name is Yasmine and I am eleven years old. I want to tell you about my weekend plans. This Saturday, I am going to visit my grandparents. They live in a small village near the mountains. I always enjoy going there because the air is fresh and the scenery is beautiful. My grandfather is going to take me to the farm. I am going to see the cows, sheep and chickens. My grandmother is going to cook couscous for lunch. It is my favourite dish! On Sunday morning, I am going to do my homework. Then, I am going to help my mother clean the house. In the afternoon, I am going to meet my friends at the park. We are going to ride our bikes and play games. In the evening, I am going to read a book and go to bed early. I am very excited about the weekend because I am going to spend time with my family and friends.',
+        mainIdea: ['Yasmine\'s school day', 'Yasmine\'s weekend plans', 'Yasmine\'s favourite food'],
+        table: [['Saturday morning', 'Visit grandparents'], ['Saturday lunch', 'Couscous'], ['Sunday morning', 'Homework'], ['Sunday afternoon', 'Meet friends'], ['Sunday evening', 'Read book']],
+        falseStatements: ['Yasmine is going to visit her uncle.', 'Her grandparents live in a big city.', 'Her grandmother is going to cook pasta.', 'She is going to meet her friends on Saturday.', 'Yasmine is not excited about the weekend.'],
+        references: ['What does "they" refer to in "They live in a small village"?', 'What does "it" refer to in "It is my favourite dish"?', 'What does "we" refer to in "We are going to ride our bikes"?', 'What does "there" refer to in "I always enjoy going there"?'],
+        opinion: 'Do you think Yasmine has a good weekend plan? Why or why not? Use examples from the text.',
+        language: {
+            gapFillWords: ['am', 'is', 'are', 'going', 'visit', 'cook', 'meet'],
+            gapFill: 'Yasmine ____ going to visit her grandparents. They ____ in a small village. Her grandmother ____ going to cook couscous. Yasmine ____ going to meet her friends on Sunday.',
+            tense: 'Yasmine ____ (be) eleven years old. She ____ (visit) her grandparents every month. This Saturday, she ____ (go) to their village. Her grandmother ____ (cook) couscous. Tomorrow, she ____ (meet) her friends.',
+            reorder: ['Yasmine is very excited about the weekend', 'On Saturday, she is going to visit her grandparents', 'Her grandmother is going to cook couscous', 'On Sunday, she is going to meet her friends', 'She is going to have a wonderful time']
+        },
+        writingPrompt: 'Write a WhatsApp message to your friend about your weekend plans. Include: what you are going to do on Saturday, what you are going to do on Sunday, who you are going to spend time with, and why you are excited. Write 50-70 words.'
+    },
+    '3-1': {
+        title: 'Module 3 · Lesson 1: In the Playground', icon: '🎠', grammar: 'There is/are, prepositions', writingType: 'Blog Post',
+        passage: 'Hello! My name is Amir and I am eleven years old. Today I want to describe my school playground. Our playground is very big and colourful. There is a large football field in the middle. There are four swings on the left side. Next to the swings, there is a red slide. The slide is tall and fast. There is also a roundabout near the gate. It spins very quickly. There are two benches under a big tree. We sit there when we are tired. There is a sandpit next to the benches. The little children play in the sandpit during the break. There are three basketball hoops at the end of the playground. Is there a climbing frame? Yes, there is. The climbing frame is next to the basketball hoops. It is blue and yellow. Are there any flowers? No, there aren\'t any flowers in the playground, but there are many trees. I love our playground because there are so many things to do.',
+        mainIdea: ['Amir\'s school subjects', 'Amir\'s school playground', 'Amir\'s favourite sport'],
+        table: [['Football field', '1', 'Middle'], ['Swings', '4', 'Left side'], ['Slide', '1', 'Next to swings'], ['Benches', '2', 'Under tree'], ['Sandpit', '1', 'Next to benches'], ['Basketball hoops', '3', 'End of playground']],
+        falseStatements: ['There are five swings in the playground.', 'The slide is blue and yellow.', 'There are three benches under the tree.', 'There are many flowers in the playground.', 'The climbing frame is next to the sandpit.'],
+        references: ['What does "it" refer to in "It spins very quickly"?', 'What does "there" refer to in "We sit there when we are tired"?', 'What does "they" refer to in "They are blue and yellow"?', 'What does "our" refer to in "our playground is very big"?'],
+        opinion: 'Do you think Amir is happy with his playground? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['is', 'are', 'isn\'t', 'aren\'t', 'some', 'any', 'a', 'an'],
+            gapFill: 'There ____ a big playground. There ____ four swings. There ____ a slide next to the swings. There ____ two benches. Is there ____ sandpit? Yes, there ____. Are there ____ flowers? No, there ____.',
+            tense: 'There ____ (be) a football field in the middle. There ____ (be) four swings. The slide ____ (be) red. The children ____ (play) in the sandpit. Yesterday, Amir ____ (sit) on a bench.',
+            reorder: ['Amir\'s school playground is very big', 'There is a football field in the middle', 'There are four swings on the left side', 'There are two benches under a tree', 'Amir loves the playground']
+        },
+        writingPrompt: 'Write a blog post about your school playground or a playground you know. Include: what there is, where things are (use prepositions: next to, under, in, on), and what you like doing there. Write 60-80 words.'
+    },
+    '3-2': {
+        title: 'Module 3 · Lesson 2: Let\'s Play Together', icon: '⚽', grammar: 'Suggestions, linkers', writingType: 'Forum Post',
+        passage: 'Hello! My name is Sami and I am eleven years old. During the break, my friends and I always play in the school playground. My friend Ali loves football because it is exciting and fast. He says, "Let\'s play football!" My friend Youssef likes basketball because it is fun and competitive. He always says, "Let\'s play basketball near the hoops!" My best friend Lina doesn\'t like running very much. She prefers quiet games. She often says, "Let\'s play with the skipping rope. It\'s relaxing and easy." Our friend Omar enjoys the swings because they are high and exciting. He usually says, "Let\'s go on the swings!" Sometimes we can\'t agree because we all like different things. But we always find a solution. We take turns and play different games. We like playing together because we are good friends and we have fun.',
+        mainIdea: ['Sami\'s school subjects', 'Sami and his friends\' playground games', 'Sami\'s favourite food'],
+        table: [['Ali', 'Football', 'Exciting and fast'], ['Youssef', 'Basketball', 'Fun and competitive'], ['Lina', 'Skipping rope', 'Relaxing and easy'], ['Omar', 'Swings', 'High and exciting']],
+        falseStatements: ['Ali likes basketball.', 'Lina loves running very much.', 'Omar enjoys the slide.', 'The friends always agree on what to play.', 'They don\'t like playing together.'],
+        references: ['What does "it" refer to in "it is exciting and fast"?', 'What does "they" refer to in "they are high and exciting"?', 'What does "we" refer to in "we take turns and play different games"?', 'What does "us" refer to in "we all like different things"?'],
+        opinion: 'Do you think Sami and his friends solve their problem well? Why or why not? Use examples from the text.',
+        language: {
+            gapFillWords: ['and', 'but', 'because', 'so', 'or'],
+            gapFill: 'Ali loves football ____ it is exciting. Sami likes football too, ____ he sometimes prefers other games. Lina likes quiet games, ____ she plays with the skipping rope. Omar enjoys the swings ____ they are high.',
+            tense: 'Sami ____ (be) eleven years old. He ____ (play) with his friends every break. Ali ____ (love) football. Youssef ____ (like) basketball. Yesterday, the friends ____ (play) different games together.',
+            reorder: ['Sami and his friends play in the playground', 'Ali loves football because it is exciting', 'Lina prefers quiet games like skipping rope', 'The friends sometimes can\'t agree', 'They take turns and play different games']
+        },
+        writingPrompt: 'Write a forum post about your favourite playground game. Include: what game you like, why you like it (use adjectives), who you play with, and suggest a game (use "Let\'s..."). Write 60-80 words.'
+    },
+    '3-3': {
+        title: 'Module 3 · Lesson 3: Which Ride?', icon: '🎡', grammar: 'Which questions, preferences', writingType: 'Review',
+        passage: 'Hello! My name is Nour and I am eleven years old. Last Sunday, my family and I went to the amusement park. It was a special day because there were many exciting rides. There was a big Ferris wheel near the entrance. It was very high, but it was slow and relaxing. My little sister loved it. There was also a fast roller coaster. It was exciting, but a bit scary. My older brother wanted to ride it three times! There was a small carousel for young children. It was colourful and gentle. Near the carousel, there were bumper cars. They were fun and funny because we bumped into each other. My favourite ride was the water ride. We got wet, but we laughed a lot. It was refreshing because the weather was hot. My father preferred the train ride because it was quiet and comfortable. In the evening, we were tired but very happy. I asked my brother, "Which ride did you like best?" He said, "I liked the roller coaster because it was the fastest and the most exciting."',
+        mainIdea: ['Nour\'s school trip', 'Nour\'s day at the amusement park', 'Nour\'s favourite food'],
+        table: [['Ferris wheel', 'High, slow, relaxing', 'Little sister'], ['Roller coaster', 'Fast, exciting, scary', 'Older brother'], ['Carousel', 'Colourful, gentle', 'Young children'], ['Bumper cars', 'Fun and funny', 'Nour'], ['Water ride', 'Refreshing', 'Nour'], ['Train ride', 'Quiet, comfortable', 'Father']],
+        falseStatements: ['The Ferris wheel was fast and scary.', 'Nour\'s older brother rode the roller coaster only once.', 'Nour\'s favourite ride was the train ride.', 'The water ride was boring because the weather was cold.', 'Nour\'s brother liked the Ferris wheel best.'],
+        references: ['What does "it" refer to in "It was very high"?', 'What does "they" refer to in "They were fun and funny"?', 'What does "we" refer to in "We got wet, but we laughed"?', 'What does "he" refer to in "He said, \'I liked the roller coaster\'"?'],
+        opinion: 'Which ride would you like to try? Why? Use adjectives from the text to explain your choice.',
+        language: {
+            gapFillWords: ['which', 'what', 'who', 'why', 'because', 'but', 'and'],
+            gapFill: '____ ride did Nour like best? She liked the water ride ____ it was refreshing. Her father preferred the train ride ____ it was quiet. The roller coaster was exciting, ____ it was a bit scary.',
+            tense: 'Last Sunday, Nour ____ (go) to the amusement park. There ____ (be) many rides. The Ferris wheel ____ (be) high. Nour ____ (love) the water ride. Her brother ____ (ride) the roller coaster three times.',
+            reorder: ['Nour went to the amusement park with her family', 'There were many exciting rides', 'The Ferris wheel was high but relaxing', 'Nour\'s favourite ride was the water ride', 'They were tired but very happy']
+        },
+        writingPrompt: 'Write a review of an amusement park ride you have tried. Include: the name of the ride, what it looks like, how it moves, your opinion (exciting, fun, scary, relaxing), and who you recommend it for. Write 60-80 words.'
+    },
+    '3-4': {
+        title: 'Module 3 · Lesson 4: It\'s Your Turn', icon: '🔄', grammar: 'Imperatives', writingType: 'Instructions',
+        passage: 'Hello! My name is Lina and I am eleven years old. Today I want to talk about playing fairly in the playground. During the break, many children want to use the swings and the slide. There are many rules we follow so everyone can play happily. First, wait for your turn. Don\'t push other children. Stand in a line and be patient. Second, don\'t stay too long on the swing if other children are waiting. Count to twenty and then let another child use it. Third, help younger children. If a little boy or girl wants to play, let them go first sometimes. It is kind and respectful. When you play with a ball, don\'t throw it too hard. Be careful and don\'t hurt anyone. If someone falls, help them get up and ask if they are okay. Before the bell rings, put the toys back in the box. Don\'t leave them on the ground. Keep the playground clean and safe. My teacher always says, "Take turns and play safely. Respect your friends." I think these rules are very important because they make the playground a happy place for everyone.',
+        mainIdea: ['Lina\'s favourite game', 'Rules for playing fairly in the playground', 'How to win a game'],
+        table: [['Rule 1', 'Wait for turn', 'Don\'t push'], ['Rule 2', 'Don\'t stay too long', 'Count to 20'], ['Rule 3', 'Help younger children', 'Let them go first'], ['Rule 4', 'Be careful', 'Don\'t hurt anyone'], ['Rule 5', 'Put toys back', 'Don\'t leave on ground']],
+        falseStatements: ['Lina says children should push each other.', 'You should stay on the swing for a long time.', 'You should throw the ball very hard.', 'You should leave the toys on the ground.', 'Lina thinks playground rules are not important.'],
+        references: ['What does "they" refer to in "let them go first sometimes"?', 'What does "it" refer to in "It is kind and respectful"?', 'What does "they" refer to in "they make the playground a happy place"?', 'What does "your" refer to in "wait for your turn"?'],
+        opinion: 'Do you think Lina\'s rules are fair? Why or why not? Give examples from the text.',
+        language: {
+            gapFillWords: ['wait', 'don\'t', 'help', 'put', 'keep', 'be', 'let', 'count'],
+            gapFill: '____ for your turn. ____ push other children. ____ to twenty and then ____ another child use the swing. ____ younger children. ____ the toys back in the box. ____ the playground clean.',
+            tense: 'Lina ____ (be) eleven years old. She ____ (know) many playground rules. Every day, children ____ (wait) for their turn. Yesterday, Lina ____ (help) a little boy. Tomorrow, she ____ (remind) her friends to put toys back.',
+            reorder: ['Many children want to use the swings', 'First, wait for your turn', 'Don\'t push other children', 'Help younger children and be kind', 'Put the toys back before the bell rings']
+        },
+        writingPrompt: 'Write a list of instructions for children playing in the playground. Include: what they should do (Do...), what they should not do (Don\'t...), and use sequence words (first, second, then, finally). Write 50-70 words.'
+    },
+    '3-5': {
+        title: 'Module 3 · Lesson 5: Safety First', icon: '🦺', grammar: 'Must/mustn\'t', writingType: 'Poster',
+        passage: 'Hello! My name is Omar and I am eleven years old. Today I want to talk about safety in the playground. Our playground is fun, but it can be dangerous if we don\'t follow the rules. My teacher always tells us, "You must be careful when you play." First, you must wait for your turn on the slide. You mustn\'t push other children because they can fall and hurt themselves. Second, you mustn\'t run near the swings because a moving swing can hit you. You must stand behind the yellow line and wait. Third, you must wear proper shoes. You mustn\'t play barefoot because there might be glass or sharp stones on the ground. Fourth, you mustn\'t climb the fence. It is high and dangerous. You must use the stairs and the climbing frame carefully. If someone gets hurt, you must tell a teacher immediately. Don\'t move the injured friend. The teacher knows what to do. My father says, "Safety is not a game. You must think before you play." I always remember these rules because they protect me and my friends.',
+        mainIdea: ['Omar\'s favourite games', 'Safety rules in the playground', 'How to climb the fence'],
+        table: [['Using slide', 'Wait for turn', 'Don\'t push'], ['Near swings', 'Stand behind yellow line', 'Don\'t run'], ['Shoes', 'Wear proper shoes', 'Don\'t play barefoot'], ['Fence', 'Use stairs', 'Don\'t climb'], ['If hurt', 'Tell teacher', 'Don\'t move friend']],
+        falseStatements: ['You must push other children on the slide.', 'You must run near the swings.', 'You can play barefoot in the playground.', 'You should climb the fence carefully.', 'If someone gets hurt, you should move them.'],
+        references: ['What does "it" refer to in "it can be dangerous"?', 'What does "they" refer to in "they protect me and my friends"?', 'What does "there" refer to in "there might be glass"?', 'What does "you" refer to in "You must be careful"?'],
+        opinion: 'Do you think safety rules are important in the playground? Why or why not? Use examples from the text.',
+        language: {
+            gapFillWords: ['must', 'mustn\'t', 'should', 'shouldn\'t', 'can', 'can\'t'],
+            gapFill: 'You ____ wait for your turn. You ____ push other children. You ____ run near the swings. You ____ wear proper shoes. You ____ play barefoot. You ____ climb the fence.',
+            tense: 'Omar ____ (be) eleven years old. He ____ (know) safety rules. Every day, the teacher ____ (remind) children to be careful. Yesterday, a boy ____ (fall) near the swings. Omar ____ (call) the teacher.',
+            reorder: ['The playground is fun but can be dangerous', 'You must wait for your turn on the slide', 'You mustn\'t run near the swings', 'You must wear proper shoes', 'Safety rules protect us']
+        },
+        writingPrompt: 'Create a safety poster for the playground. Write 5-7 rules using must and mustn\'t. Include a title and simple illustrations (describe them). Write 50-70 words.'
+    },
+    '4-1': {
+        title: 'Module 4 · Lesson 1: Inviting Friends', icon: '🎂', grammar: 'Prepositions of time', writingType: 'Invitation Card',
+        passage: 'Hello! My name is Sara and I am eleven years old. My birthday is on Saturday, the 15th of March. I am very excited because I am going to have a big party. I want to invite all my friends. The party is at my house. It starts at three o\'clock in the afternoon and ends at seven o\'clock in the evening. My house is on Jasmine Street, near the big supermarket. I am going to prepare invitation cards for my friends. On the card, I will write: "You are invited to my birthday party! It is on Saturday, March 15th at 3 p.m. We will have cake, games and music. Please come and celebrate with me!" My mother is going to bake a chocolate cake. My father is going to buy balloons and decorations. My brother is going to organize the games. I must send the invitations on Monday, so my friends can prepare. I will give them to my classmates in the morning. I will also call my cousin Ahmed because he lives in another city. I hope all my friends can come. We are going to have a wonderful time together!',
+        mainIdea: ['Sara\'s favourite cake', 'Sara\'s birthday party invitations', 'Sara\'s family members'],
+        table: [['Birthday date', 'Saturday, March 15th'], ['Party start', '3:00 p.m.'], ['Party end', '7:00 p.m.'], ['Location', 'Jasmine Street'], ['Mother\'s job', 'Bake cake'], ['Father\'s job', 'Buy balloons'], ['Send invitations', 'On Monday']],
+        falseStatements: ['Sara\'s birthday is on Sunday.', 'The party starts at four o\'clock.', 'Sara\'s mother is going to buy balloons.', 'Sara will send the invitations on Friday.', 'Sara\'s cousin lives in the same city.'],
+        references: ['What does "it" refer to in "It starts at three o\'clock"?', 'What does "them" refer to in "I will give them to my classmates"?', 'What does "we" refer to in "We are going to have a wonderful time"?', 'What does "my" refer to in "My brother is going to organize the games"?'],
+        opinion: 'Do you think Sara is well prepared for her birthday party? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['in', 'on', 'at', 'to', 'from', 'until', 'near'],
+            gapFill: 'Sara\'s birthday is ____ Saturday. The party starts ____ three o\'clock ____ the afternoon. Her house is ____ Jasmine Street. She will give invitations ____ her classmates. The party ends ____ seven o\'clock.',
+            tense: 'Sara ____ (be) eleven years old. Her birthday ____ (be) on Saturday. She ____ (prepare) invitation cards. Her mother ____ (bake) a cake. Yesterday, Sara ____ (write) the invitations.',
+            reorder: ['Sara\'s birthday is on Saturday, March 15th', 'She is going to have a big party at her house', 'Her mother will bake a chocolate cake', 'Her father will buy balloons', 'Sara will send the invitations on Monday']
+        },
+        writingPrompt: 'Create an invitation card for your birthday party. Include: the date and time, the place, what you will do (games, cake, music), and who is invited. Write 50-70 words.'
+    },
+    '4-2': {
+        title: 'Module 4 · Lesson 2: Decorating the House', icon: '🎈', grammar: 'Present progressive', writingType: 'Description',
+        passage: 'Hello! My name is Sara and I am eleven years old. Today is Friday, and tomorrow is my birthday party. My family and I are very busy. We are decorating the house. Right now, my mother is hanging colourful balloons in the living room. She is standing on a small ladder. My father is putting a big banner on the wall. The banner says "Happy Birthday Sara!" in gold letters. My brother Ali is blowing up more balloons. He is sitting on the floor and using a balloon pump. My little sister Amina is putting confetti on the table. She is carefully placing red, blue and yellow pieces around the plates. I am decorating the garden. I am tying ribbons on the chairs and hanging paper lanterns from the trees. The garden looks beautiful. There are flowers everywhere. We are all working together and having fun. My mother says, "Good job everyone! The house is becoming ready." I am very excited because the decorations are so pretty.',
+        mainIdea: ['Sara\'s birthday cake', 'Sara\'s family decorating the house', 'Sara\'s school day'],
+        table: [['Mother', 'Hanging balloons', 'Living room'], ['Father', 'Putting banner', 'Wall'], ['Ali', 'Blowing up balloons', 'Floor'], ['Amina', 'Putting confetti', 'Table'], ['Sara', 'Decorating garden', 'Garden']],
+        falseStatements: ['Sara\'s mother is hanging a banner.', 'Her father is blowing up balloons.', 'Ali is sitting on a chair.', 'Amina is putting confetti on the chairs.', 'Sara is decorating the living room.'],
+        references: ['What does "she" refer to in "She is standing on a small ladder"?', 'What does "it" refer to in "The banner says Happy Birthday"?', 'What does "they" refer to in "They are carefully placing red, blue and yellow"?', 'What does "we" refer to in "We are all working together"?'],
+        opinion: 'Do you think Sara\'s family is working well together? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['am', 'is', 'are', 'putting', 'hanging', 'blowing', 'decorating'],
+            gapFill: 'Sara\'s family ____ busy. Her mother ____ hanging balloons. Her father ____ a banner. Ali ____ up balloons. Sara ____ the garden. They ____ all working together.',
+            tense: 'Right now, Sara\'s mother ____ (hang) balloons. Her father ____ (put) a banner. Ali ____ (blow) up balloons. Sara ____ (decorate) the garden. Yesterday, they ____ (buy) decorations.',
+            reorder: ['Sara\'s family is very busy today', 'Her mother is hanging balloons', 'Her father is putting a banner on the wall', 'Ali is blowing up balloons', 'Sara is decorating the garden']
+        },
+        writingPrompt: 'Write a description of a room being decorated for a party. Include: who is decorating, what each person is doing (use present progressive), and where things are (use prepositions). Write 60-80 words.'
+    },
+    '4-3': {
+        title: 'Module 4 · Lesson 3: Preparing the Cake', icon: '🍰', grammar: 'Imperatives, sequence words', writingType: 'Recipe',
+        passage: 'Hello! My name is Sara and I am eleven years old. Today is Saturday morning, and my birthday party is in the afternoon. My mother and I are preparing my birthday cake. First, we put on our aprons and wash our hands. Second, we gather all the ingredients: flour, sugar, eggs, butter, milk and chocolate. Then, my mother mixes the flour and sugar in a big bowl. After that, I add the eggs and butter. We mix everything together with a wooden spoon. Then, we pour the mixture into a round cake tin. My mother puts the tin in the oven. She says, "Don\'t open the oven door. Be patient!" We wait for thirty minutes. The kitchen smells wonderful. After that, we take the cake out of the oven. We let it cool for fifteen minutes. Finally, we decorate the cake with chocolate cream and strawberries. I write "Happy Birthday Sara" on the top with white cream. My mother says, "You did a great job, Sara!" I am very proud of our cake. It is beautiful and delicious.',
+        mainIdea: ['Sara\'s birthday party games', 'Sara and her mother preparing a cake', 'Sara\'s favourite food'],
+        table: [['First', 'Put on aprons, wash hands'], ['Second', 'Gather ingredients'], ['Then', 'Mix flour and sugar'], ['After that', 'Add eggs and butter'], ['Then', 'Pour mixture into tin'], ['Finally', 'Decorate with cream']],
+        falseStatements: ['Sara and her mother prepare the cake in the evening.', 'They use rice and water for the cake.', 'Sara\'s mother says, "Open the oven door quickly."', 'They decorate the cake with lemon cream.', 'Sara writes "Happy Birthday" with red cream.'],
+        references: ['What does "we" refer to in "we put on our aprons"?', 'What does "it" refer to in "We let it cool"?', 'What does "she" refer to in "She says, Don\'t open"?', 'What does "our" refer to in "I am proud of our cake"?'],
+        opinion: 'Do you think Sara and her mother work well together? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['first', 'second', 'then', 'after that', 'finally', 'put', 'mix', 'add'],
+            gapFill: '____, put on your apron. ____, gather the ingredients. ____, mix the flour and sugar. ____, add the eggs. ____, decorate the cake.',
+            tense: 'Sara and her mother ____ (prepare) the cake now. First, they ____ (wash) their hands. Then, Sara ____ (add) the eggs. Her mother ____ (put) the tin in the oven. Tomorrow, they ____ (eat) the cake.',
+            reorder: ['First, put on your apron', 'Second, gather the ingredients', 'Then, mix the flour and sugar', 'After that, add the eggs and butter', 'Finally, decorate the cake']
+        },
+        writingPrompt: 'Write a simple recipe for a cake or dish you know. Include: the ingredients, the steps in order (use sequence words: first, second, then, after that, finally), and use imperative verbs. Write 60-80 words.'
+    },
+    '4-4': {
+        title: 'Module 4 · Lesson 4: Let\'s Have a Party', icon: '🎉', grammar: 'Suggestions, present progressive', writingType: 'Facebook Post',
+        passage: 'Hello! My name is Sara and I am eleven years old. Today is my birthday, and the party is finally here! My friends are arriving at three o\'clock. The house looks beautiful. The balloons are floating near the ceiling, and the banner is shining on the wall. My mother is bringing the cake from the kitchen. It is a chocolate cake with strawberries. My father is taking photos of everyone. My friends are playing in the garden. Ali and Youssef are playing football. Lina and Amina are jumping with a skipping rope. Omar is drawing with chalk on the ground. Everyone is laughing and having fun. I say to my friends, "Let\'s play musical chairs!" My brother Ali says, "Let\'s dance to the music instead!" We all agree to dance because it is more fun. The music is loud, and everyone is clapping and dancing. After an hour, we are tired, but we are happy. We are all sitting near the table. My mother says, "Let\'s eat the cake!" I am smiling because this is the best birthday party ever.',
+        mainIdea: ['Sara\'s school day', 'Sara\'s birthday party', 'Sara\'s favourite music'],
+        table: [['Mother', 'Bringing cake', 'Kitchen'], ['Father', 'Taking photos', 'Everywhere'], ['Ali and Youssef', 'Playing football', 'Garden'], ['Lina and Amina', 'Jumping rope', 'Garden'], ['Omar', 'Drawing', 'Ground']],
+        falseStatements: ['The party is on Sunday.', 'The cake is vanilla.', 'Ali suggests playing musical chairs.', 'The friends are playing inside.', 'Sara is sad.'],
+        references: ['What does "it" refer to in "It is a chocolate cake"?', 'What does "we" refer to in "we all agree"?', 'What does "they" refer to in "They are playing"?', 'What does "everyone" refer to in "everyone is laughing"?'],
+        opinion: 'Do you think Sara\'s party is successful? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['Let\'s', 'and', 'but', 'because', 'so'],
+            gapFill: 'Sara says, "____ play musical chairs!" Ali says, "____ dance!" They agree to dance ____ it is more fun. The children are tired, ____ they are happy.',
+            tense: 'Sara\'s friends ____ (arrive) at three o\'clock. They ____ (play) in the garden. Ali ____ (play) football. Lina ____ (jump) with a rope. Sara\'s mother ____ (bring) the cake.',
+            reorder: ['Today is Sara\'s birthday', 'Her friends are arriving at three o\'clock', 'They are playing in the garden', 'Sara suggests playing musical chairs', 'Everyone dances because it is fun']
+        },
+        writingPrompt: 'Write a Facebook post about a party you attended. Include: whose party it was, what people were doing (use present progressive), what you suggested (use "Let\'s..."), and how you felt. Write 50-70 words.'
+    },
+    '4-5': {
+        title: 'Module 4 · Lesson 5: Cleaning Up', icon: '🧹', grammar: 'Present progressive, imperatives', writingType: 'Instructions',
+        passage: 'Hello! My name is Sara and I am eleven years old. The birthday party is over, and now we are cleaning up. The house and the garden are very messy, so everyone is helping. My mother is washing the dishes in the kitchen. She is using warm water and soap. My father is collecting the rubbish from the tables. He is putting empty bottles and paper plates into big black bags. My brother Ali is sweeping the floor in the living room. He is moving carefully around the chairs. My little sister Amina is picking up the balloons. She is putting them in a box to keep for another party. I am tidying the garden. I am picking up confetti from the grass and putting the chairs back against the wall. My cousin Omar is helping me. He is carrying the heavy boxes to the garage. My father says, "Good work everyone! Let\'s finish quickly and then we will rest." We are tired, but we are happy because the house is becoming clean again.',
+        mainIdea: ['Sara\'s birthday cake', 'Sara and her family cleaning up', 'Sara\'s friends arriving'],
+        table: [['Mother', 'Washing dishes', 'Kitchen'], ['Father', 'Collecting rubbish', 'Tables'], ['Ali', 'Sweeping floor', 'Living room'], ['Amina', 'Picking up balloons', 'House'], ['Sara', 'Tidying garden', 'Garden'], ['Omar', 'Carrying boxes', 'Garage']],
+        falseStatements: ['Sara\'s mother is sweeping the floor.', 'Her father is washing the dishes.', 'Amina is throwing the balloons away.', 'Omar is picking up confetti.', 'The family is sad.'],
+        references: ['What does "she" refer to in "She is using warm water"?', 'What does "them" refer to in "putting them in a box"?', 'What does "he" refer to in "He is carrying heavy boxes"?', 'What does "we" refer to in "We are tired"?'],
+        opinion: 'Do you think it is important to clean up after a party? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['pick', 'put', 'sweep', 'wash', 'collect', 'carry', 'tidy'],
+            gapFill: '____ the dishes. ____ the rubbish. ____ the floor. ____ up the balloons. ____ the garden. ____ heavy boxes.',
+            tense: 'Sara\'s mother ____ (wash) the dishes. Her father ____ (collect) rubbish. Ali ____ (sweep) the floor. Sara ____ (tidy) the garden. Yesterday, the house ____ (be) clean.',
+            reorder: ['The birthday party is over', 'Mother is washing the dishes', 'Father is collecting the rubbish', 'Ali is sweeping the floor', 'Sara is tidying the garden']
+        },
+        writingPrompt: 'Write instructions for cleaning up after a party. Include: what to do first, second, then, after that, finally, and use imperative verbs. Write 50-70 words.'
+    },
+    '5-1': {
+        title: 'Module 5 · Lesson 1: Food and Drinks', icon: '🍔', grammar: 'Present progressive, How much/many', writingType: 'Menu',
+        passage: 'Hello! My name is Yasmine and I am eleven years old. Today I am at a café with my family. We are sitting at a table near the window. The waiter is coming to take our order. The waiter says, "Good afternoon! Can I help you?" My father replies, "Yes, please. I would like a chicken sandwich and a glass of orange juice." My mother says, "I would like a green salad with tomatoes and cucumbers. How much is the soup?" The waiter answers, "The soup is three dinars." My mother says, "Okay, I would like a bowl of soup, please." My little brother Ali is very hungry. He says, "I would like a pizza with cheese and olives." My sister Amina says, "I would like a fruit salad. How many strawberries are there in the salad?" The waiter answers, "There are five strawberries." Amina smiles and says, "Perfect!" I would like a fish dish with rice. I would also like a lemonade. The waiter asks, "Would you like anything else?" We all say, "No, thank you." We are having a wonderful time. The food is delicious and the service is excellent.',
+        mainIdea: ['Yasmine\'s school day', 'Yasmine\'s family ordering food at a café', 'Yasmine\'s favourite recipe'],
+        table: [['Father', 'Chicken sandwich', 'Orange juice'], ['Mother', 'Green salad, soup', 'Water'], ['Ali', 'Pizza', 'Nothing'], ['Amina', 'Fruit salad', 'Water'], ['Yasmine', 'Fish dish', 'Lemonade']],
+        falseStatements: ['The waiter says, "Good morning!"', 'Father would like a fish dish.', 'The soup is five dinars.', 'Amina doesn\'t ask about strawberries.', 'Yasmine would like a pizza.'],
+        references: ['What does "we" refer to in "We are sitting"?', 'What does "it" refer to in "How much is it"?', 'What does "he" refer to in "He says, I would like a pizza"?', 'What does "anything else" refer to?'],
+        opinion: 'Do you think Yasmine\'s family is enjoying their meal? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['would', 'can', 'how', 'much', 'many', 'some', 'any', 'please'],
+            gapFill: 'Waiter: ____ I help you? Father: Yes, ____. I ____ like a sandwich. Mother: ____ much is the soup? Amina: How ____ strawberries are there?',
+            tense: 'Yasmine and her family ____ (sit) at a café. The waiter ____ (come) to take their order. Father ____ (order) a sandwich. Yesterday, the family ____ (eat) at home.',
+            reorder: ['Yasmine and her family are at a café', 'The waiter is taking their order', 'Father would like a chicken sandwich', 'Ali would like a pizza', 'Everyone is having a wonderful time']
+        },
+        writingPrompt: 'Create a simple menu for a café or restaurant. Include: 4 dishes with prices, 3 drinks with prices, and use polite phrases (I would like... / How much is...?). Write 50-70 words.'
+    },
+    '5-2': {
+        title: 'Module 5 · Lesson 2: Preparing Meals', icon: '🍳', grammar: 'Imperatives, sequence words', writingType: 'Recipe',
+        passage: 'Hello! My name is Yasmine and I am eleven years old. Today I am helping my mother prepare couscous, our favourite Tunisian dish. It is a special dish that we eat every Friday. First, we wash our hands and put on our aprons. Second, we prepare the vegetables: carrots, potatoes, tomatoes and onions. Then, my mother cuts the vegetables into small pieces. She is very careful with the knife. After that, we put the vegetables in a big pot with water and spices. The water is boiling. Then, we add the couscous to the steamer. We cook it slowly for about one hour. The kitchen smells wonderful. After that, we prepare the sauce. We mix tomato paste with a little water and olive oil. My mother adds salt and pepper. Finally, we put the couscous on a large plate and pour the sauce and vegetables on top. My father says, "This couscous is delicious! Yasmine, you are a good cook." I am very happy because I helped my mother.',
+        mainIdea: ['Yasmine\'s school day', 'Yasmine and her mother preparing couscous', 'Yasmine\'s favourite restaurant'],
+        table: [['First', 'Wash hands, put on aprons'], ['Second', 'Prepare vegetables'], ['Then', 'Cut vegetables'], ['After that', 'Put in pot with water'], ['Then', 'Add couscous to steamer'], ['Finally', 'Put on plate, add sauce']],
+        falseStatements: ['Yasmine is preparing couscous with her father.', 'They use rice and chicken.', 'The vegetables are potatoes, carrots, tomatoes and garlic.', 'They cook the couscous for two hours.', 'Yasmine\'s father says the couscous is not good.'],
+        references: ['What does "she" refer to in "She is very careful"?', 'What does "it" refer to in "It is a special dish"?', 'What does "we" refer to in "we wash our hands"?', 'What does "them" refer to in "we put them in a pot"?'],
+        opinion: 'Do you think Yasmine enjoys cooking with her mother? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['first', 'second', 'then', 'after that', 'finally', 'wash', 'cut', 'put'],
+            gapFill: '____, wash your hands. ____, prepare the vegetables. ____, cut the vegetables. ____, put them in a pot. ____, add the sauce.',
+            tense: 'Yasmine and her mother ____ (prepare) couscous. First, they ____ (wash) hands. Then, her mother ____ (cut) vegetables. They ____ (cook) for one hour. Yesterday, Yasmine ____ (help) her mother.',
+            reorder: ['Yasmine is helping her mother prepare couscous', 'First, they wash their hands', 'Then, they prepare the vegetables', 'After that, they cook the couscous', 'Finally, they add the sauce']
+        },
+        writingPrompt: 'Write a recipe for a dish you know. Include: the ingredients, the steps in order (use sequence words), and use imperative verbs (wash, cut, put, add, mix, cook). Write 60-80 words.'
+    },
+    '5-3': {
+        title: 'Module 5 · Lesson 3: Eating Together', icon: '🍽️', grammar: 'Imperatives, prohibitions', writingType: 'Rules',
+        passage: 'Hello! My name is Yasmine and I am eleven years old. In my family, we always eat together on Fridays. It is a special time for us. My grandmother always says, "Eating together is important because it brings the family closer." We follow many rules at the table. First, you must wash your hands before you sit at the table. Second, don\'t start eating before everyone is ready. Wait for the oldest person to begin. My grandfather usually starts first. Third, don\'t talk with your mouth full. It is impolite and unpleasant. Fourth, you must say "Bismillah" before you start eating. Don\'t put your elbows on the table. Sit properly and don\'t play with your food. If you want something, say "Please pass the bread." Don\'t reach across the table because it is impolite. At the end of the meal, we always thank my mother. She works hard to prepare the food.',
+        mainIdea: ['Yasmine\'s favourite food', 'Table manners in Yasmine\'s family', 'How to cook couscous'],
+        table: [['Before eating', 'Wash hands', 'Don\'t sit dirty'], ['Starting', 'Wait for oldest', 'Don\'t start early'], ['During meal', 'Sit properly', 'Don\'t talk with mouth full'], ['Asking', 'Say please', 'Don\'t reach across'], ['At end', 'Thank mother', 'Don\'t leave without helping']],
+        falseStatements: ['Yasmine\'s family eats together every day.', 'You should start eating before everyone is ready.', 'It is polite to talk with your mouth full.', 'You should reach across the table.', 'The family never thanks Yasmine\'s mother.'],
+        references: ['What does "it" refer to in "It is a special time"?', 'What does "us" refer to in "it brings the family closer"?', 'What does "she" refer to in "She works hard"?', 'What does "they" refer to in "Then we help her clean"?'],
+        opinion: 'Do you think table manners are important? Why or why not? Use examples from the text.',
+        language: {
+            gapFillWords: ['must', 'mustn\'t', 'don\'t', 'please', 'say', 'sit', 'wait'],
+            gapFill: 'You ____ wash your hands. ____ start before everyone is ready. ____ for the oldest person. ____ talk with your mouth full. ____ properly. If you want water, ____ "____ I have some water?"',
+            tense: 'Yasmine\'s family ____ (eat) together every Friday. Grandmother ____ (say) eating together is important. Yasmine ____ (wash) her hands. Yesterday, her mother ____ (cook) a meal.',
+            reorder: ['Yasmine\'s family eats together on Fridays', 'You must wash your hands before eating', 'Don\'t start before everyone is ready', 'Don\'t talk with your mouth full', 'At the end, thank your mother']
+        },
+        writingPrompt: 'Write a list of table manners for children. Include: what they must do, what they mustn\'t do, and use polite phrases (Please pass... / Can I have...?). Write 50-70 words.'
+    },
+    '5-4': {
+        title: 'Module 5 · Lesson 4: At the Restaurant', icon: '🍝', grammar: 'Polite requests, offers', writingType: 'Dialogue',
+        passage: 'Hello! My name is Yasmine and I am eleven years old. Last Saturday, my family and I went to a new restaurant in the city centre. It was a special occasion because it was my father\'s birthday. The waiter welcomed us at the door. He said, "Good evening! Welcome to our restaurant. Can I help you?" My father replied, "Yes, we have a reservation for four people." The waiter showed us to a table near the window. The menu was long and varied. There were many dishes: grilled fish, pasta, pizza, salads and traditional Tunisian dishes. The waiter asked, "Would you like something to drink?" My mother said, "I would like a glass of mint tea, please." My father ordered a coffee without sugar. For the main course, my father chose grilled fish with vegetables. My mother ordered a chicken salad. My little brother Ali chose pizza with cheese. I ordered pasta with tomato sauce and olives. The food was delicious. The waiter was very friendly and helpful. At the end, he asked, "Would you like any dessert?" We ordered fruit salad and two cakes. We had a wonderful evening.',
+        mainIdea: ['Yasmine\'s school day', 'Yasmine\'s family meal at a restaurant', 'How to cook pasta'],
+        table: [['Father', 'Coffee', 'Grilled fish'], ['Mother', 'Mint tea', 'Chicken salad'], ['Ali', 'Nothing', 'Pizza'], ['Yasmine', 'Nothing', 'Pasta']],
+        falseStatements: ['The family went on Sunday.', 'The reservation was for six people.', 'Mother ordered coffee.', 'Yasmine ordered pizza.', 'The waiter was unfriendly.'],
+        references: ['What does "he" refer to in "He said, Good evening"?', 'What does "us" refer to in "showed us"?', 'What does "it" refer to in "It was a special occasion"?', 'What does "there" refer to in "There were many dishes"?'],
+        opinion: 'Do you think Yasmine\'s family enjoyed their meal? Why or why not? Use details from the text.',
+        language: {
+            gapFillWords: ['can', 'could', 'would', 'like', 'some', 'any', 'please'],
+            gapFill: 'Waiter: ____ I help you? Father: Yes, we have a reservation. Mother: I ____ like a mint tea, ____. Waiter: Would you like ____ dessert? Yasmine: Yes, I would ____ fruit salad.',
+            tense: 'Last Saturday, Yasmine\'s family ____ (go) to a restaurant. The waiter ____ (welcome) them. Father ____ (order) grilled fish. Yasmine ____ (choose) pasta. The food ____ (be) delicious.',
+            reorder: ['Yasmine\'s family went to a restaurant', 'The waiter welcomed them', 'They ordered drinks and main courses', 'The food was delicious', 'They ordered fruit salad for dessert']
+        },
+        writingPrompt: 'Write a dialogue between a waiter and a customer at a restaurant. Include: a greeting, a polite request (I would like... / Could I have...?), a question about the bill, and a polite ending. Write 60-80 words.'
+    },
+    '5-5': {
+        title: 'Module 5 · Lesson 5: Going on a Picnic', icon: '🧺', grammar: 'Countable/uncountable', writingType: 'Email',
+        passage: 'Hello! My name is Yasmine and I am eleven years old. Tomorrow is Sunday, and my family is going on a picnic. We are very excited because we love spending time in nature. My mother is preparing the picnic basket right now. She is packing some sandwiches, some fruit and some cakes. She says, "How many sandwiches do we need?" My father answers, "We need six sandwiches because we are six people." My mother also packs four apples, three bananas and some grapes. She is also preparing drinks. She asks, "How much water do we need?" My father says, "We need two big bottles of water and one bottle of orange juice." My little brother Ali is packing the picnic blanket. He is choosing a big red blanket. My sister Amina is putting plates and cups in a bag. She is counting them carefully: six plates, six cups and six spoons. I am packing my camera because I want to take photos. I am also taking a ball so we can play together. We are all very happy and we can\'t wait for tomorrow.',
+        mainIdea: ['Yasmine\'s school day', 'Yasmine\'s family preparing for a picnic', 'Yasmine\'s favourite recipes'],
+        table: [['Sandwiches', '6', 'Mother'], ['Apples', '4', 'Mother'], ['Bananas', '3', 'Mother'], ['Water', '2 bottles', 'Father'], ['Orange juice', '1 bottle', 'Father'], ['Plates', '6', 'Amina'], ['Blanket', '1', 'Ali']],
+        falseStatements: ['The picnic is on Saturday.', 'Mother packs five sandwiches.', 'They need three bottles of water.', 'Ali is packing the plates and cups.', 'Yasmine is taking a kite.'],
+        references: ['What does "she" refer to in "She is packing"?', 'What does "they" refer to in "We love spending time in nature"?', 'What does "them" refer to in "counting them"?', 'What does "we" refer to in "We are all happy"?'],
+        opinion: 'Do you think Yasmine\'s family is well prepared for the picnic? Why or why not?',
+        language: {
+            gapFillWords: ['how', 'many', 'much', 'some', 'any', 'a', 'an'],
+            gapFill: '____ many sandwiches do we need? ____ much water do we need? We need ____ sandwiches and ____ water. Mother packs ____ apples and ____ grapes.',
+            tense: 'Yasmine\'s family ____ (prepare) for a picnic. Mother ____ (pack) the sandwiches. Father ____ (help) with drinks. Ali ____ (choose) a blanket. Tomorrow, they ____ (go) to the park.',
+            reorder: ['Yasmine\'s family is preparing for a picnic', 'Mother is packing sandwiches and fruit', 'Father is helping with the drinks', 'Ali is choosing a red blanket', 'Yasmine is taking her camera']
+        },
+        writingPrompt: 'Write an email to a friend about a picnic you want to have. Include: where you want to go, what food and drinks you will take (use some/any, how much/how many), who is coming, and what activities you will do. Write 60-80 words.'
+    },
+    '5-6': {
+        title: 'Module 5 · Lesson 6: Food Across the World', icon: '🌍', grammar: 'Adjectives and nouns', writingType: 'Article',
+        passage: 'Hello! My name is Yasmine and I am eleven years old. At school, we are learning about food from different countries. It is very interesting because every country has special dishes. My teacher says, "Food tells us a lot about a country\'s culture and history." First, we learn about Italy. The most famous Italian dish is pizza. It is round, flat and usually topped with tomato sauce, cheese and vegetables. It is delicious and popular all over the world. Second, we learn about Japan. Sushi is a traditional Japanese dish. It is made with rice and fresh fish. Sushi is healthy and beautiful. Third, we learn about Morocco. Couscous is a North African dish. It is made with small grains of wheat, vegetables and meat. It is warm and comforting. Then, we learn about India. Curry is a spicy dish made with meat, vegetables and many spices. Finally, we learn about Mexico. Tacos are made with corn or wheat tortillas. They are tasty and fun to eat. I want to try all these dishes!',
+        mainIdea: ['Yasmine\'s favourite restaurant', 'Famous foods from different countries', 'How to cook pizza'],
+        table: [['Italy', 'Pizza', 'Round, flat'], ['Japan', 'Sushi', 'Healthy'], ['Morocco', 'Couscous', 'Warm'], ['India', 'Curry', 'Spicy'], ['Mexico', 'Tacos', 'Tasty']],
+        falseStatements: ['Pizza is from Japan.', 'Sushi is made with chicken.', 'Couscous is from India.', 'Curry is sweet.', 'Tacos are made with rice.'],
+        references: ['What does "it" refer to in "It is very interesting"?', 'What does "she" refer to in "She shows us pictures"?', 'What does "them" refer to in "hold them in your hands"?', 'What does "us" refer to in "Food tells us a lot"?'],
+        opinion: 'Which dish would you like to try? Why? Use adjectives from the text.',
+        language: {
+            gapFillWords: ['delicious', 'spicy', 'healthy', 'warm', 'tasty', 'fresh', 'round'],
+            gapFill: 'Pizza is ____ and ____. Sushi is ____ because it has ____ fish. Couscous is ____ and comforting. Curry is ____. Tacos are ____.',
+            tense: 'Yasmine ____ (learn) about world foods. Her teacher ____ (show) pictures. Pizza ____ (be) from Italy. Sushi ____ (be made) with rice. Couscous ____ (be) popular in North Africa.',
+            reorder: ['Yasmine is learning about food from different countries', 'Pizza is a famous Italian dish', 'Sushi is a healthy Japanese dish', 'Couscous is a warm North African dish', 'Yasmine wants to try all these dishes']
+        },
+        writingPrompt: 'Write an article about a dish from your country or another country. Include: the name of the dish, where it comes from, what it is made with, and use adjectives to describe it. Write 60-80 words.'
+    },
+    '6-1': {
+        title: 'Module 6 · Lesson 1: Means of Transport', icon: '🚗', grammar: 'Adverbs of frequency, prepositions', writingType: 'Survey',
+        passage: 'Hello! My name is Karim and I am eleven years old. I want to tell you about different means of transport. Every day, I go to school by bus. I always take the bus at half past seven in the morning. The bus stop is on Green Street, at the corner near the bakery. I usually sit next to my friend Ali. We talk and look out of the window. Sometimes, my father takes me to school by car. He drives carefully and we listen to music. I never go to school by bike because the road is too busy and dangerous. On Fridays, we visit my grandmother. She lives in another town, so we go by train. The train is fast and comfortable. In summer, we sometimes travel by plane. Last summer, we flew to Istanbul. The plane was very big and exciting. I think the bus is the most practical transport for school because it is cheap and safe.',
+        mainIdea: ['Karim\'s school subjects', 'Different means of transport Karim uses', 'Karim\'s favourite food'],
+        table: [['Every day', 'Bus', 'School'], ['Sometimes', 'Car', 'School'], ['Fridays', 'Train', 'Grandmother\'s house'], ['In summer', 'Plane', 'Istanbul']],
+        falseStatements: ['Karim goes to school by train every day.', 'The bus stop is on Blue Street.', 'Karim always goes to school by bike.', 'The train is slow and uncomfortable.', 'Last summer, Karim flew to Paris.'],
+        references: ['What does "we" refer to in "We talk and look out"?', 'What does "it" refer to in "it is cheap and safe"?', 'What does "she" refer to in "She lives in another town"?', 'What does "there" refer to in "we always buy our tickets"?'],
+        opinion: 'Do you think the bus is a good transport for school? Why or why not?',
+        language: {
+            gapFillWords: ['by', 'in', 'on', 'at', 'always', 'usually', 'sometimes', 'never'],
+            gapFill: 'Karim goes to school ____ bus. He ____ takes the bus at half past seven. The bus stop is ____ Green Street. ____, his father takes him ____ car. He ____ goes by bike.',
+            tense: 'Karim ____ (be) eleven years old. He ____ (go) to school by bus. His father ____ (drive) him sometimes. Last Friday, they ____ (visit) his grandmother. Last summer, Karim ____ (fly) to Istanbul.',
+            reorder: ['Karim goes to school by bus every day', 'He always takes the bus at half past seven', 'Sometimes his father drives him to school', 'On Fridays, they visit his grandmother by train', 'In summer, they sometimes travel by plane']
+        },
+        writingPrompt: 'Write a survey about how people travel to school or work. Include: 3 questions (How do you go to school? How often do you take the bus?), 2 possible answers for each question, and a concluding sentence. Write 50-70 words.'
+    },
+    '6-2': {
+        title: 'Module 6 · Lesson 2: At the Train Station', icon: '🚂', grammar: 'W/h questions, affirmative/negative', writingType: 'Dialogue',
+        passage: 'Hello! My name is Karim and I am eleven years old. Last Friday, my father and I went to the train station. We were going to visit my grandmother in Sousse. The train station was very busy. My father looked at the departure board. He said, "Our train leaves at ten o\'clock from platform three." I asked him, "Where is platform three?" He pointed to the right and said, "It is next to the ticket office." A man was selling tickets. I asked him, "How much is a ticket to Sousse?" He answered, "It is seven dinars for adults and four dinars for children." My father bought two tickets. The train was comfortable and clean. I didn\'t feel tired because I was excited. During the journey, I looked out of the window. I saw green fields, small villages and mountains. We arrived in Sousse at half past eleven. My grandmother was waiting for us at the station. She was very happy to see us.',
+        mainIdea: ['Karim\'s school trip', 'Karim\'s journey by train', 'How to buy a ticket'],
+        table: [['Destination', 'Sousse'], ['Departure time', '10:00'], ['Platform', '3'], ['Adult ticket', '7 dinars'], ['Child ticket', '4 dinars'], ['Arrival time', '11:30']],
+        falseStatements: ['Karim went on Saturday.', 'The train left from platform five.', 'The ticket was ten dinars for adults.', 'Karim felt tired during the journey.', 'They arrived at twelve o\'clock.'],
+        references: ['What does "it" refer to in "It is next to the ticket office"?', 'What does "he" refer to in "He pointed to the right"?', 'What does "she" refer to in "She was very happy"?', 'What does "there" refer to in "There were many people"?'],
+        opinion: 'Do you think travelling by train is good? Why or why not?',
+        language: {
+            gapFillWords: ['what', 'where', 'when', 'how', 'because', 'next to'],
+            gapFill: 'Karim asked, "____ is platform three?" His father said, "It is ____ the ticket office." Karim asked, "____ much is a ticket?" He asked, "____ does the train leave?"',
+            tense: 'Last Friday, Karim ____ (go) to the train station. The train ____ (leave) at ten o\'clock. They ____ (buy) two tickets. Karim ____ (sit) near the window. He ____ (see) green fields.',
+            reorder: ['Karim and his father went to the train station', 'The train left at ten o\'clock', 'They bought two tickets to Sousse', 'Karim sat near the window', 'They arrived in Sousse at half past eleven']
+        },
+        writingPrompt: 'Write a dialogue between a passenger and a ticket officer at a train station. Include: a question (Where / When / How much), an answer, a polite request, and a polite ending. Write 60-80 words.'
+    },
+    '6-3': {
+        title: 'Module 6 · Lesson 3: At the Airport', icon: '✈️', grammar: 'May, Would you like...?', writingType: 'Conversation',
+        passage: 'Hello! My name is Karim and I am eleven years old. Last summer, my family and I travelled to Istanbul by plane. It was my first time at the airport, and I was very excited. The airport was huge and very busy. First, we went to the check-in desk. The officer asked, "May I see your passports, please?" My father gave her the passports. She smiled and said, "Thank you. How many bags are you checking in?" My father answered, "Three bags." Then, we went through security. We put our bags on a machine. After that, we waited in the departure lounge. My mother asked, "Would you like something to eat?" I said, "Yes, please. I would like a sandwich and some orange juice." When it was time to board, the attendant said, "May I see your boarding pass?" The plane was very big and comfortable. I sat next to the window and looked at the clouds. The flight took two hours. When we landed in Istanbul, I was very happy. It was a wonderful experience.',
+        mainIdea: ['Karim\'s school trip', 'Karim\'s first experience at the airport', 'Karim\'s favourite food'],
+        table: [['Check-in', 'Show passports'], ['Security', 'Remove shoes and belts'], ['Departure lounge', 'Eat sandwich'], ['Boarding', 'Show boarding pass'], ['Flight', '2 hours']],
+        falseStatements: ['Karim travelled to Paris.', 'The family checked in five bags.', 'Mother asked about tea.', 'The flight took three hours.', 'Karim sat next to his father.'],
+        references: ['What does "she" refer to in "She smiled"?', 'What does "them" refer to in "We put them on a machine"?', 'What does "it" refer to in "It was a wonderful experience"?', 'What does "there" refer to in "There were many shops"?'],
+        opinion: 'Do you think Karim enjoyed his first flight? Why or why not?',
+        language: {
+            gapFillWords: ['may', 'would', 'like', 'some', 'any', 'your', 'please'],
+            gapFill: 'Officer: ____ I see ____ passports? Father: Yes, here they are. Mother: ____ you ____ something to eat? Karim: Yes, ____. I would ____ a sandwich.',
+            tense: 'Last summer, Karim\'s family ____ (travel) to Istanbul. They ____ (go) to the check-in desk. The officer ____ (ask) for passports. Karim ____ (eat) a sandwich. The plane ____ (take) two hours.',
+            reorder: ['Karim travelled to Istanbul by plane', 'They checked in three bags', 'They went through security', 'Karim ate a sandwich in the lounge', 'The flight took two hours']
+        },
+        writingPrompt: 'Write a conversation between an airport officer and a passenger. Include: a polite request (May I see...?), an offer (Would you like...?), a question about luggage, and a polite ending. Write 60-80 words.'
+    },
+    '6-4': {
+        title: 'Module 6 · Lesson 4: Travel Behaviour', icon: '🚌', grammar: 'Imperatives, always/never', writingType: 'Blog Post',
+        passage: 'Hello! My name is Karim and I am eleven years old. Today I want to talk about good behaviour on public transport. Every morning, I take the bus to school. I always follow the rules. First, I wait in line at the bus stop. I never push other people. Second, I always let older people sit first. If there is an old woman, I give her my seat. On the bus, I never shout or run. I don\'t eat on the bus. When I travel by train, I always buy a ticket before getting on. I never put my feet on the seat. If I listen to music, I always use earphones. When I travel by plane, I always fasten my seatbelt. I never use my phone during take-off. Good travel behaviour is important because it makes the journey pleasant for everyone.',
+        mainIdea: ['Karim\'s favourite transport', 'Good behaviour on public transport', 'How to buy a bus ticket'],
+        table: [['Bus', 'Wait in line', 'Never push'], ['Bus', 'Give seat to older people', 'Never shout'], ['Train', 'Buy ticket', 'Never put feet on seat'], ['Plane', 'Fasten seatbelt', 'Never use phone']],
+        falseStatements: ['Karim pushes people at the bus stop.', 'He eats on the bus.', 'He puts feet on the seat.', 'He uses phone during take-off.'],
+        references: ['What does "they" refer to in "I give them my seat"?', 'What does "it" refer to in "it is dangerous"?', 'What does "them" refer to in "I listen to flight attendants"?', 'What does "us" refer to in "makes the journey pleasant"?'],
+        opinion: 'Do you think Karim is a good traveller? Why or why not?',
+        language: {
+            gapFillWords: ['always', 'never', 'usually', 'sometimes', 'wait', 'give', 'put', 'listen'],
+            gapFill: 'Karim ____ waits in line. He ____ pushes people. He ____ gives his seat to older people. He ____ eats on the bus. He ____ puts his luggage on the rack. He ____ uses earphones.',
+            tense: 'Karim ____ (be) eleven years old. He ____ (take) the bus every day. He ____ (not push) people. Yesterday, he ____ (give) his seat to an old woman. Tomorrow, he ____ (travel) by train.',
+            reorder: ['Karim always follows the rules on public transport', 'He waits in line and never pushes', 'He gives his seat to older people', 'He never eats on the bus', 'Good travel behaviour is important']
+        },
+        writingPrompt: 'Write a blog post about good travel behaviour. Include: what you always do, what you never do, why good behaviour is important, and use adverbs of frequency. Write 60-80 words.'
+    },
+    '6-5': {
+        title: 'Module 6 · Lesson 5: Road Safety', icon: '🚦', grammar: 'Imperatives', writingType: 'Poster',
+        passage: 'Hello! My name is Karim and I am eleven years old. Today I want to talk about road safety. Roads can be dangerous if we are not careful. First, pedestrians must walk on the pavement. They mustn\'t walk in the middle of the road. Second, you must cross at the pedestrian crossing. Look left, then right, then left again. Don\'t run across the road. Third, when you ride a bicycle, you must wear a helmet. You mustn\'t ride on the main road if you are under twelve. At night, you must wear bright clothes. Don\'t use your phone when crossing. Red means stop, green means go, and yellow means wait. My teacher always says, "Road safety is everyone\'s responsibility."',
+        mainIdea: ['Karim\'s favourite bike', 'Road safety rules', 'How to drive a car'],
+        table: [['Walking', 'Walk on pavement', 'Don\'t walk in middle'], ['Crossing', 'Cross at crossing', 'Don\'t run'], ['Riding bike', 'Wear helmet', 'Don\'t ride on main road'], ['At night', 'Wear bright clothes', 'Don\'t use phone']],
+        falseStatements: ['Pedestrians walk in the middle.', 'You should cross between parked cars.', 'You don\'t need a helmet.', 'Yellow means go.'],
+        references: ['What does "they" refer to in "they must walk"?', 'What does "it" refer to in "The helmet protects"?', 'What does "you" refer to in "drivers can\'t see you"?'],
+        opinion: 'Do you think road safety rules are important? Why or why not?',
+        language: {
+            gapFillWords: ['must', 'mustn\'t', 'don\'t', 'look', 'wear', 'cross'],
+            gapFill: 'You ____ walk on the pavement. You ____ walk in the middle. ____ left, then right. ____ run across the road. You ____ wear a helmet. ____ use your phone when crossing.',
+            tense: 'Karim ____ (be) eleven years old. He ____ (know) road safety rules. Every day, he ____ (cross) at the pedestrian crossing. Yesterday, he ____ (wear) a helmet. Tomorrow, his class ____ (learn) about traffic lights.',
+            reorder: ['Roads can be dangerous', 'Pedestrians must walk on the pavement', 'You must cross at the pedestrian crossing', 'Cyclists must wear helmets', 'Road safety is everyone\'s responsibility']
+        },
+        writingPrompt: 'Create a road safety poster for children. Write 5-7 rules using must and mustn\'t. Include a title and simple drawings (describe them). Write 50-70 words.'
+    },
+    '6-6': {
+        title: 'Module 6 · Lesson 6: Car Free Day', icon: '🚲', grammar: 'Must/mustn\'t', writingType: 'Speech',
+        passage: 'Hello! My name is Karim and I am eleven years old. Today I want to talk about Car Free Day. It happens once a year, usually in September. On Car Free Day, cars are not allowed in the city centre. People mustn\'t drive their cars. Instead, they must walk, ride bicycles or use public transport. Many people love Car Free Day because the air is cleaner. There is less pollution. Children can play safely in the streets. Our school always participates. The headteacher says, "You must come to school on foot or by bike." My father usually drives me, but on Car Free Day, we walk together. I think every city should have Car Free Day more often. It is good for our health and the environment.',
+        mainIdea: ['Karim\'s favourite car', 'Car Free Day and its benefits', 'How to ride a bike'],
+        table: [['Frequency', 'Once a year'], ['Must do', 'Walk, ride bikes'], ['Mustn\'t do', 'Drive cars'], ['Benefits', 'Cleaner air']],
+        falseStatements: ['Car Free Day happens twice.', 'People must drive cars.', 'The air is dirtier.', 'Karim\'s father drives him.'],
+        references: ['What does "it" refer to in "It happens once a year"?', 'What does "they" refer to in "they must walk"?', 'What does "there" refer to in "There is less pollution"?', 'What does "we" refer to in "we walk together"?'],
+        opinion: 'Do you think Car Free Day is a good idea? Why or why not?',
+        language: {
+            gapFillWords: ['must', 'mustn\'t', 'should', 'can', 'let\'s'],
+            gapFill: 'On Car Free Day, people ____ drive cars. They ____ walk or ride bikes. Children ____ play in the streets. We ____ come to school by car. ____ walk to school together!',
+            tense: 'Car Free Day ____ (happen) once a year. People ____ (not drive) their cars. Karim and his father ____ (walk) to school. The air ____ (be) cleaner. Next year, Karim ____ (participate) again.',
+            reorder: ['Car Free Day happens once a year', 'Cars are not allowed in the city centre', 'People walk or ride bikes', 'The air is cleaner', 'Karim thinks every city should have Car Free Day']
+        },
+        writingPrompt: 'Write a speech for your school about Car Free Day. Include: what Car Free Day is, what people must do and mustn\'t do, why it is good for health and the environment, and a suggestion (use "Let\'s..."). Write 60-80 words.'
+    }
+};
+
+const modules = [
+    { id: 1, title: 'Module 1', subtitle: 'All About Me', icon: '🧑‍🚀', lessons: ['Introducing Myself', 'My Family', 'My Hobbies', 'My Favourite Things'] },
+    { id: 2, title: 'Module 2', subtitle: 'My Day', icon: '⏰', lessons: ['My Morning Routine', 'What Time Is It?', 'My School Day', 'Weekend Plans'] },
+    { id: 3, title: 'Module 3', subtitle: 'In the Playground', icon: '🎠', lessons: ['In the Playground', "Let's Play Together", 'Which Ride?', "It's Your Turn", 'Safety First'] },
+    { id: 4, title: 'Module 4', subtitle: 'Birthday Party', icon: '🎂', lessons: ['Inviting Friends', 'Decorating the House', 'Preparing the Cake', "Let's Have a Party", 'Cleaning Up'] },
+    { id: 5, title: 'Module 5', subtitle: 'Food and Drinks', icon: '🍔', lessons: ['Food and Drinks', 'Preparing Meals', 'Eating Together', 'At the Restaurant', 'Going on a Picnic', 'Food Across the World'] },
+    { id: 6, title: 'Module 6', subtitle: 'Means of Transport', icon: '🚗', lessons: ['Means of Transport', 'At the Train Station', 'At the Airport', 'Travel Behaviour', 'Road Safety', 'Car Free Day'] }
+];
+
+let currentKey = null;
+
+function renderHome(filterId) {
+    const content = document.getElementById('content');
+    content.innerHTML = '';
+    const title = document.createElement('div');
+    title.className = 'section-title';
+    title.textContent = '📚 Exam Packs (30 Lessons)';
+    content.appendChild(title);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    modules.forEach(mod => {
+        if (filterId !== 'all' && mod.id !== filterId) return;
+        mod.lessons.forEach((lesson, idx) => {
+            const card = document.createElement('button');
+            card.className = 'card';
+            card.innerHTML = `<div class="card-icon">${mod.icon}</div><div class="card-title">${mod.title} · L${idx + 1}</div><div class="card-sub">${lesson}</div>`;
+            card.onclick = () => openExam(mod.id, idx);
+            grid.appendChild(card);
+        });
+    });
+    content.appendChild(grid);
+    const actionTitle = document.createElement('div');
+    actionTitle.className = 'section-title';
+    actionTitle.textContent = '📝 Quick Actions';
+    content.appendChild(actionTitle);
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin-bottom:20px;';
+    actions.innerHTML = '<button class="btn btn-gold" onclick="downloadAllPDF()">📄 Download All PDF</button><button class="btn btn-purple" onclick="shareAll()">📤 Share All</button>';
+    content.appendChild(actions);
+}
+
+function filterModule(id, chip) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderHome(id);
+}
+
+function openExam(modId, idx) {
+    currentKey = `${modId}-${idx + 1}`;
+    const exam = examData[currentKey];
+    if (!exam) return;
+    const content = document.getElementById('content');
+    content.innerHTML = '';
+    const header = document.createElement('div');
+    header.style.cssText = 'text-align:center;padding:14px;';
+    header.innerHTML = `<div style="font-size:55px;">${exam.icon}</div><h2 style="font-size:17px;margin-top:6px;">${exam.title}</h2><p style="color:#93c5fd;font-size:11px;margin-top:4px;">${exam.grammar} · Writing: ${exam.writingType}</p>`;
+    content.appendChild(header);
+
+    const readTitle = document.createElement('div');
+    readTitle.className = 'section-title';
+    readTitle.textContent = '📖 Reading Comprehension';
+    content.appendChild(readTitle);
+    const readBox = document.createElement('div');
+    readBox.className = 'exam-box';
+    readBox.innerHTML = `
+        <div class="passage">${exam.passage}</div>
+        <h4>A. What is the text about?</h4>
+        <p>a. ${exam.mainIdea[0]}</p><p>b. ${exam.mainIdea[1]}</p><p>c. ${exam.mainIdea[2]}</p>
+        <p><strong>Answer:</strong> <span class="answer-line"></span></p>
+        <h4 style="margin-top:12px;">B. Complete the table</h4>
+        <table><tr><th>Item</th><th>Details</th><th>Extra</th></tr>
+        ${exam.table.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+        </table>
+        <h4 style="margin-top:12px;">C. Correct the false statements</h4>
+        ${exam.falseStatements.map((fs, i) => `<p>${i + 1}. <strong>False:</strong> ${fs}</p><p><strong>Correction:</strong> <span class="answer-line"></span></p>`).join('')}
+        <h4 style="margin-top:12px;">D. Reference questions</h4>
+        ${exam.references.map((ref, i) => `<p>${i + 1}. ${ref}</p><p><strong>Answer:</strong> <span class="answer-line"></span></p>`).join('')}
+        <h4 style="margin-top:12px;">E. Personal opinion</h4>
+        <p>${exam.opinion}</p>
+        <textarea placeholder="Write your opinion here..."></textarea>
+    `;
+    content.appendChild(readBox);
+
+    const langTitle = document.createElement('div');
+    langTitle.className = 'section-title';
+    langTitle.textContent = '✏️ Language Practice';
+    content.appendChild(langTitle);
+    const langBox = document.createElement('div');
+    langBox.className = 'exam-box';
+    langBox.innerHTML = `
+        <h4>A. Fill in the gaps with words from the list</h4>
+        <p style="color:#fbbf24;font-size:11px;margin-bottom:8px;">Word bank: ${exam.language.gapFillWords.join(', ')}</p>
+        <p style="line-height:2.2;">${exam.language.gapFill}</p>
+        <h4 style="margin-top:15px;">B. Fill in the gaps with the correct tense or form</h4>
+        <p style="line-height:2.2;">${exam.language.tense}</p>
+        <h4 style="margin-top:15px;">C. Reorder the sentence parts to make a coherent paragraph</h4>
+        ${exam.language.reorder.map((part, i) => `<p>${i + 1}. ${part}</p>`).join('')}
+        <p style="margin-top:8px;"><strong>Correct order:</strong> <span class="answer-line"></span> → <span class="answer-line"></span> → <span class="answer-line"></span> → <span class="answer-line"></span> → <span class="answer-line"></span></p>
+    `;
+    content.appendChild(langBox);
+
+    const writeTitle = document.createElement('div');
+    writeTitle.className = 'section-title';
+    writeTitle.textContent = `✍️ Writing Task (${exam.writingType})`;
+    content.appendChild(writeTitle);
+    const writeBox = document.createElement('div');
+    writeBox.className = 'exam-box';
+    writeBox.innerHTML = `
+        <h4>Writing Prompt</h4>
+        <p style="color:#c4d4f0;font-size:13px;line-height:1.8;margin-bottom:10px;">${exam.writingPrompt}</p>
+        <p style="color:#93c5fd;font-size:11px;margin-bottom:8px;">Write your ${exam.writingType.toLowerCase()} below:</p>
+        <textarea placeholder="Write your ${exam.writingType.toLowerCase()} here..." style="min-height:150px;"></textarea>
+    `;
+    content.appendChild(writeBox);
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:10px;margin:12px 0 24px;';
+    actions.innerHTML = '<button class="btn btn-gold" style="flex:1;" onclick="shareExam()">📤 Share</button><button class="btn btn-green" style="flex:1;" onclick="downloadPDF()">📄 PDF</button>';
+    content.appendChild(actions);
+}
+
+function goHome() {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.nav-item')[0].classList.add('active');
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.chip')[0].classList.add('active');
+    renderHome('all');
+}
+
+function goExam() {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.nav-item')[1].classList.add('active');
+    renderHome('all');
+}
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function shareExam() {
+    const exam = examData[currentKey];
+    if (!exam) return;
+    const text = `${exam.title} · Mr.Zaafouri Abdelmalek`;
+    if (navigator.share) navigator.share({ title: exam.title, text }).catch(() => {});
+    else navigator.clipboard.writeText(text).then(() => showToast('📋 Copied!'));
+}
+
+function shareAll() {
+    const text = 'English Exam Packs (30 Lessons) · Mr.Zaafouri Abdelmalek';
+    if (navigator.share) navigator.share({ title: 'English Exam Packs', text }).catch(() => {});
+    else navigator.clipboard.writeText(text).then(() => showToast('📋 Copied!'));
+}
+
+function downloadPDF() {
+    const exam = examData[currentKey];
+    if (!exam) { showToast('❌ No exam selected'); return; }
+    const pdfEl = document.getElementById('pdf-element');
+    pdfEl.innerHTML = `
+        <div style="text-align:center; margin-bottom:20px;">
+            <div style="font-size:50px;">${exam.icon}</div>
+            <h1 style="font-size:22px; margin-top:8px;">${exam.title}</h1>
+            <p style="color:#555;">Grammar: ${exam.grammar} | Writing: ${exam.writingType}</p>
+            <hr style="margin:15px 0;">
+            <p><strong>Student Name:</strong> ______________ <strong>Date:</strong> ______________</p>
+        </div>
+        <h2 style="color:#1e3a8a; margin-top:25px;">📖 READING COMPREHENSION</h2>
+        <div style="background:#f8fafc; border-radius:10px; padding:15px; margin:15px 0;">
+            <p style="color:#333; line-height:1.8;">${exam.passage}</p>
+        </div>
+        <h3>A. What is the text about?</h3>
+        <p>a. ${exam.mainIdea[0]}</p><p>b. ${exam.mainIdea[1]}</p><p>c. ${exam.mainIdea[2]}</p>
+        <p><strong>Answer:</strong> ______________</p>
+        <h3 style="margin-top:15px;">B. Complete the table</h3>
+        <table style="width:100%; border-collapse:collapse; margin:10px 0;">
+            <tr><th style="border:1px solid #ddd; padding:8px; background:#1e3a8a; color:#fff;">Item</th><th style="border:1px solid #ddd; padding:8px; background:#1e3a8a; color:#fff;">Details</th><th style="border:1px solid #ddd; padding:8px; background:#1e3a8a; color:#fff;">Extra</th></tr>
+            ${exam.table.map(row => `<tr>${row.map(cell => `<td style="border:1px solid #ddd; padding:8px;">${cell}</td>`).join('')}</tr>`).join('')}
+        </table>
+        <h3 style="margin-top:15px;">C. Correct the false statements</h3>
+        ${exam.falseStatements.map((fs, i) => `<p><strong>${i + 1}. False:</strong> ${fs}</p><p><strong>Correction:</strong> ______________</p>`).join('')}
+        <h3 style="margin-top:15px;">D. Reference questions</h3>
+        ${exam.references.map((ref, i) => `<p><strong>${i + 1}.</strong> ${ref}</p><p><strong>Answer:</strong> ______________</p>`).join('')}
+        <h3 style="margin-top:15px;">E. Personal opinion</h3>
+        <p>${exam.opinion}</p>
+        <p>______________</p>
+        <h2 style="color:#1e3a8a; margin-top:30px;">✏️ LANGUAGE PRACTICE</h2>
+        <h3>A. Fill in the gaps</h3>
+        <p style="color:#555;">Word bank: ${exam.language.gapFillWords.join(', ')}</p>
+        <p style="line-height:2;">${exam.language.gapFill}</p>
+        <h3>B. Correct tense</h3>
+        <p style="line-height:2;">${exam.language.tense}</p>
+        <h3>C. Reorder sentences</h3>
+        ${exam.language.reorder.map((part, i) => `<p>${i + 1}. ${part}</p>`).join('')}
+        <h2 style="color:#1e3a8a; margin-top:30px;">✍️ WRITING TASK (${exam.writingType.toUpperCase()})</h2>
+        <p style="color:#333;"><strong>Prompt:</strong> ${exam.writingPrompt}</p>
+        <p>______________</p><p>______________</p><p>______________</p>
+        <p style="margin-top:40px; text-align:center; color:#888;">Prepared by Mr.Zaafouri Abdelmalek</p>
+    `;
+    pdfEl.classList.add('visible');
+    html2pdf().set({ margin: 0.5, filename: exam.title.replace(/\s+/g, '_') + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(pdfEl).save().then(() => {
+        pdfEl.classList.remove('visible');
+        showToast('📄 PDF downloaded!');
+    }).catch(() => {
+        pdfEl.classList.remove('visible');
+        showToast('❌ PDF failed');
+    });
+}
+
+function downloadAllPDF() {
+    const pdfEl = document.getElementById('pdf-element');
+    pdfEl.innerHTML = `
+        <div style="text-align:center; margin-bottom:30px;">
+            <h1 style="font-size:24px;">English Exam Pack</h1>
+            <p style="color:#555;">30 Lessons · Modules 1-6</p>
+            <p><strong>Prepared by:</strong> Mr.Zaafouri Abdelmalek</p>
+            <hr style="margin:20px 0;">
+        </div>
+        <h2>Table of Contents</h2>
+        ${modules.map(mod => `<h3 style="margin-top:20px;">${mod.icon} ${mod.title}: ${mod.subtitle}</h3><ul>${mod.lessons.map((lesson, idx) => `<li>Lesson ${idx + 1}: ${lesson}</li>`).join('')}</ul>`).join('')}
+        <p style="margin-top:40px; text-align:center; color:#888;">© ${new Date().getFullYear()} Mr.Zaafouri Abdelmalek</p>
+    `;
+    pdfEl.classList.add('visible');
+    html2pdf().set({ margin: 0.5, filename: 'English_Exam_Pack_Modules_1-6.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(pdfEl).save().then(() => {
+        pdfEl.classList.remove('visible');
+        showToast('📄 PDF downloaded!');
+    }).catch(() => {
+        pdfEl.classList.remove('visible');
+        showToast('❌ PDF failed');
+    });
+}
+
+renderHome('all');
+</script>
+</body>
+</html>
